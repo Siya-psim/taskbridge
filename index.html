@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskbridge — Work. Learn. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a2e52;--navy-700:#123f68;--navy-500:#1d5581;
+  --green:#0e9b68;--green-600:#0b8459;--green-100:#e7f6ef;
+  --ink:#16293d;--muted:#64798d;--faint:#8da0b2;
+  --line:#e4ebf2;--line-soft:#eef3f8;
+  --bg:#f4f7fa;--white:#fff;
+  --amber-bg:#fff6e3;--amber-ink:#8a5f12;
+  --blue-bg:#edf3fd;--blue-ink:#325d9b;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;
+  --sh-sm:0 1px 2px rgba(10,46,82,.05);
+  --sh-md:0 4px 16px rgba(10,46,82,.06);
+  --sh-lg:0 18px 44px rgba(10,46,82,.10);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0}
+.app{min-height:100%}
+
+/* ---------- top bar ---------- */
+.topbar{height:72px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 clamp(16px,3.5vw,40px);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.brand img{width:46px;height:40px;object-fit:contain}
+.brand-name{font-size:22px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.brand-name span{color:var(--green)}
+.tagline{font-size:9.5px;color:var(--faint);letter-spacing:1.4px;font-weight:600;margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:10px}
+
+/* segmented control */
+.segmented{display:flex;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:3px}
+.segmented button{border:0;background:transparent;border-radius:999px;padding:7px 16px;
+  font-size:13.5px;font-weight:600;color:var(--muted);transition:.18s}
+.segmented button.active{background:var(--white);color:var(--navy);box-shadow:var(--sh-sm)}
+
+.btn{border:0;border-radius:var(--r-sm);padding:10px 16px;background:var(--green);color:#fff;
+  font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(14,155,104,.22);transition:.18s;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{background:var(--green-600);transform:translateY(-1px)}
+.btn.ghost{background:var(--white);color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#f7fafc;border-color:#d3dfea}
+.btn.dark{background:var(--navy)}.btn.dark:hover{background:var(--navy-700)}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:9px}
+.btn svg{width:15px;height:15px}
+.menu-btn{display:none}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1560px;margin:0 auto}
+.sidebar{background:linear-gradient(170deg,#0a2e52,#0d3a66 60%,#114madeup);
+  background:linear-gradient(170deg,#0a2e52,#0e3c69);
+  padding:22px 14px;display:flex;flex-direction:column;gap:3px;
+  position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto}
+.side-label{text-transform:uppercase;font-size:9.5px;letter-spacing:1.5px;color:#7e9bb6;
+  font-weight:700;padding:6px 12px 12px}
+.nav{border:0;background:transparent;color:#cedeeb;text-align:left;padding:10px 12px;
+  border-radius:10px;display:flex;align-items:center;gap:11px;font-weight:500;font-size:14px;
+  position:relative;transition:.15s;width:100%}
+.nav svg{width:18px;height:18px;opacity:.85;flex:none}
+.nav:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav.active{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.nav.active svg{opacity:1;color:#4fd1a0}
+.nav.active::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;
+  background:#2fc08c;border-radius:0 3px 3px 0}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-md);padding:14px;font-size:12px;color:#b9cde0;line-height:1.5}
+.side-foot strong{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+.side-foot button{margin-top:10px;width:100%;justify-content:center}
+.scrim{display:none;position:fixed;inset:72px 0 0;background:rgba(6,22,38,.5);z-index:19}
+.scrim.open{display:block}
+
+.main{padding:30px clamp(16px,3vw,40px) 64px;min-width:0}
+
+/* ---------- page head ---------- */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
+.eyebrow{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);font-weight:700}
+.h1{font-size:clamp(24px,2.6vw,31px);line-height:1.15;letter-spacing:-.9px;color:var(--navy);margin:6px 0 6px}
+.sub{color:var(--muted);margin:0;font-size:14.5px;max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 28px;margin-bottom:20px;
+  background:linear-gradient(115deg,#0a2e52 0%,#12507f 58%,#0e7a63 140%);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--sh-lg)}
+.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  border:40px solid rgba(255,255,255,.055);right:-40px;top:-170px}
+.hero::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;
+  background:rgba(47,192,140,.18);right:180px;bottom:-110px;filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.hero .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 11px;font-size:11px;
+  font-weight:600;letter-spacing:.3px;margin-bottom:10px}
+.hero h2{font-size:22px;letter-spacing:-.5px;margin-bottom:6px}
+.hero p{margin:0;color:#c6dbec;font-size:14px;max-width:52ch}
+.hero .btn{background:#fff;color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hero .btn:hover{background:#eefaf5}
+
+/* ---------- cards & stats ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;
+  box-shadow:var(--sh-md)}
+.stat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.stat-icon{width:38px;height:38px;border-radius:11px;background:var(--green-100);color:var(--green-600);
+  display:grid;place-items:center}
+.stat-icon svg{width:18px;height:18px}
+.stat-icon.navy{background:#eaf1f8;color:var(--navy-500)}
+.stat-icon.amber{background:var(--amber-bg);color:var(--amber-ink)}
+.stat-num{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-1.2px;line-height:1}
+.stat-label{font-size:12.5px;color:var(--muted);margin-top:6px}
+.stat-note{font-size:11.5px;color:var(--faint);margin-top:8px;display:flex;align-items:center;gap:5px}
+.stat-note b{color:var(--green-600);font-weight:600}
+
+.grid-2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);gap:16px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+.panel-head h2{font-size:16px;color:var(--navy);letter-spacing:-.3px}
+.muted{color:var(--muted);font-size:12.5px}
+
+/* rows */
+.row{border-radius:var(--r-md);padding:14px;margin-top:8px;display:flex;justify-content:space-between;
+  gap:12px;align-items:center;border:1px solid var(--line-soft);transition:.15s}
+.row:hover{border-color:#d7e3ee;background:#fafcfe}
+.row h3{font-size:14px;color:var(--navy);font-weight:600;margin-bottom:3px}
+.row p{margin:0;color:var(--muted);font-size:12.5px}
+.row p+p{margin-top:3px;color:var(--faint);font-size:11.5px}
+
+.status{font-size:10.5px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;
+  background:var(--green-100);color:var(--green-600);letter-spacing:.2px}
+.status.pending{background:var(--amber-bg);color:var(--amber-ink)}
+.status.review{background:var(--blue-bg);color:var(--blue-ink)}
+.status.neutral{background:#eef2f6;color:var(--muted)}
+
+.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.activity:last-child{border:0;padding-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:6px;flex:none;
+  box-shadow:0 0 0 3px var(--green-100)}
+.activity strong{font-size:13px;color:var(--navy);display:block;font-weight:600}
+.activity span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- tables ---------- */
+.table{width:100%;border-collapse:collapse;font-size:13.5px}
+.table th{text-align:left;color:var(--faint);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.8px;font-weight:700;padding:0 10px 11px;border-bottom:1px solid var(--line)}
+.table td{padding:14px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.table tbody tr:last-child td{border:0}
+.table tbody tr:hover{background:#fafcfe}
+.table-wrap{overflow-x:auto;margin-top:14px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.empty b{display:block;color:var(--navy);margin-bottom:5px;font-size:15px}
+
+/* ---------- forms ---------- */
+.form-section{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--faint);
+  font-weight:700;margin:26px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line-soft)}
+.form-section:first-of-type{margin-top:4px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12.5px;font-weight:600;color:var(--navy)}
+.field input,.field select,.field textarea{border:1px solid #dce5ee;border-radius:var(--r-sm);
+  padding:11px 13px;background:#fff;outline:none;width:100%;transition:.15s;font-size:14px}
+.field input::placeholder,.field textarea::placeholder{color:#a9b8c6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(14,155,104,.12)}
+.field textarea{min-height:96px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip-opt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;background:#fff;transition:.15s;
+  color:var(--muted);font-weight:500}
+.chip-opt:hover{border-color:#cfdce8}
+.chip-opt input{accent-color:var(--green);margin:0}
+.chip-opt:has(input:checked){background:var(--green-100);border-color:#aee0c9;color:var(--green-600);font-weight:600}
+
+.notice{padding:13px 15px;border-radius:var(--r-md);background:#f1f8f5;color:#2a6350;font-size:12.5px;
+  margin:16px 0;border:1px solid #dcefe6;line-height:1.5}
+.notice.warn{background:var(--amber-bg);color:var(--amber-ink);border-color:#f3e2bf}
+
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,25,43,.6);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:var(--r-lg);width:min(620px,100%);max-height:88vh;overflow:auto;
+  padding:26px;box-shadow:0 30px 80px rgba(6,26,45,.4);animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;gap:16px}
+.modal-head h2{color:var(--navy);font-size:20px;letter-spacing:-.4px}
+.modal-head p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.close{border:0;background:#f1f5f8;border-radius:50%;width:32px;height:32px;font-size:18px;
+  color:var(--muted);line-height:1;flex:none}
+.close:hover{background:#e6ecf2;color:var(--navy)}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;
+  padding-top:18px;border-top:1px solid var(--line-soft)}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:13px 18px;
+  border-radius:var(--r-md);box-shadow:var(--sh-lg);z-index:60;font-size:13.5px;max-width:330px;
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:none}
+
+.view{display:none}.view.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.footer{color:var(--faint);font-size:11.5px;margin-top:32px;text-align:center}
+
+@media(max-width:1080px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .grid-2{grid-template-columns:1fr}
+  .layout{grid-template-columns:220px 1fr}
+}
+@media(max-width:760px){
+  .topbar{height:66px;padding:0 16px}
+  .brand img{width:38px;height:34px}.brand-name{font-size:19px}.tagline{display:none}
+  .segmented{display:none}.topbar .btn:not(.menu-btn){display:none}
+  .menu-btn{display:inline-flex}
+  .layout{display:block}
+  .sidebar{position:fixed;top:66px;bottom:0;left:0;width:262px;height:auto;z-index:20;
+    transform:translateX(-100%);transition:.22s;display:flex}
+  .sidebar.open{transform:none;box-shadow:18px 0 48px rgba(0,22,44,.3)}
+  .scrim{top:66px}
+  .main{padding:22px 16px 48px}
+  .pagehead{display:block}.pagehead .btn{margin-top:16px}
+  .hero{display:block;padding:22px}.hero .btn{margin-top:18px}
+  .cards{gap:10px}.card{padding:16px}.stat-num{font-size:24px}
+  .form-grid{grid-template-columns:1fr}
+  .table{min-width:560px}
+  .mobile-roles{display:flex!important}
+}
+.mobile-roles{display:none;gap:8px;margin-bottom:18px}
+.mobile-roles button{flex:1;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);
+  padding:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.mobile-roles button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Taskbridge home">
+    <img src="taskbridge-logo-mark.png" alt="Taskbridge logo">
+    <div>
+      <div class="brand-name">Task<span>bridge</span></div>
+      <div class="tagline">WORK. LEARN. GROW.</div>
+    </div>
+  </a>
+  <div class="top-actions">
+    <div class="segmented">
+      <button id="roleBusiness" class="active" onclick="setRole('business')">Business</button>
+      <button id="roleTalent" onclick="setRole('talent')">Individual</button>
+    </div>
+    <button class="btn ghost sm" onclick="openModal('helpModal')">Get support</button>
+    <button class="btn ghost sm menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" onclick="toggleMenu()"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label" id="sideLabel">BUSINESS WORKSPACE</div>
+    <div id="navItems"></div>
+    <div class="side-foot">
+      <strong>Need a hand?</strong>
+      Our team can help you scope a project, understand the process or get started.
+      <button class="btn sm" onclick="openModal('helpModal')">Contact Taskbridge</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="mobile-roles">
+      <button id="mRoleBusiness" class="active" onclick="setRole('business')">Business view</button>
+      <button id="mRoleTalent" onclick="setRole('talent')">Individual view</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">YOUR TASKBRIDGE WORKSPACE</div>
+          <h1 class="h1" id="welcomeTitle">Welcome back, Business Partner</h1>
+          <p class="sub" id="welcomeSub">Manage projects, access support and keep track of payments.</p>
+        </div>
+        <button class="btn" id="primaryAction" onclick="primaryAction()">+ Submit a project</button>
+      </div>
+
+      <div class="hero">
+        <div>
+          <span class="chip">● Prototype demo</span>
+          <h2 id="heroTitle">Your next project starts here.</h2>
+          <p id="heroText">Tell us what your business needs. We help define the work, match the right people and coordinate delivery.</p>
+        </div>
+        <button class="btn" onclick="primaryAction()" id="heroButton">Submit a project →</button>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="stat-top"><span class="stat-icon">${ICON_FOLDER}</span><span class="status">Live</span></div>
+          <div class="stat-num" id="statProjects">2</div>
+          <div class="stat-label">Active projects</div>
+          <div class="stat-note"><b>+1</b> since last month</div>
+        </div>
+        <div class="card">
+          <div class="stat-top"><span class="stat-icon amber">${ICON_CARD}</span><span class="status pending">Action needed</span></div>
+          <div class="stat-num" id="statDue">R0</div>
+          <div class="stat-label" id="statDueLabel">Outstanding payments</div>
+          <div class="stat-note">2 invoices open</div>
+        </div>
+        <div class="card">
+          <div class="stat-top"><span class="stat-icon navy">${ICON_USERS}</span></div>
+          <div class="stat-num" id="statMatches">4</div>
+          <div class="stat-label" id="statMatchesLabel">Potential talent matches</div>
+          <div class="stat-note">Human-reviewed shortlist</div>
+        </div>
+        <div class="card">
+          <div class="stat-top"><span class="stat-icon">${ICON_CHECK}</span></div>
+          <div class="stat-num" id="statDone">3</div>
+          <div class="stat-label">Completed projects</div>
+          <div class="stat-note"><b>100%</b> delivered on brief</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="panel-head">
+            <h2 id="mainPanelTitle">Recent projects</h2>
+            <button class="btn ghost sm" onclick="showView('projects')">View all</button>
+          </div>
+          <div id="recentProjects"></div>
+        </div>
+        <div class="card">
+          <div class="panel-head"><h2>Recent activity</h2><span class="muted">Demo data</span></div>
+          <div class="activity"><span class="dot"></span><div><strong>Taskbridge workspace created</strong><span>Your platform is ready to explore.</span></div></div>
+          <div class="activity"><span class="dot"></span><div><strong>Payment centre added</strong><span>Invoices and payment records live here.</span></div></div>
+          <div class="activity"><span class="dot"></span><div><strong>Experience Passport enabled</strong><span>Formal and informal experience can be recorded.</span></div></div>
+          <div class="activity"><span class="dot"></span><div><strong>Matching pipeline drafted</strong><span>Shortlists are reviewed by a person, not only an algorithm.</span></div></div>
+        </div>
+      </div>
+
+      <div class="footer">Taskbridge · Work. Learn. Grow. · Prototype v0.3 · Sample information only</div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="view" id="view-projects">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">PROJECT DELIVERY</div>
+          <h1 class="h1">Projects</h1>
+          <p class="sub" id="projectsSub">Submit a business requirement and manage delivery in one place.</p>
+        </div>
+        <button class="btn" onclick="openProjectModal()" id="newProjectBtn">+ Submit a project</button>
+      </div>
+      <div class="card">
+        <div class="panel-head"><h2>Project register</h2><span class="muted" id="projectCount">2 records</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Project</th><th>Service</th><th>Status</th><th>Due date</th><th></th></tr></thead>
+            <tbody id="projectRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS PROFILE -->
+    <section class="view" id="view-business-profile">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">BUSINESS ACCOUNT</div>
+          <h1 class="h1">Business profile</h1>
+          <p class="sub">Keep your organisation details, service needs and billing information up to date.</p>
+        </div>
+      </div>
+      <form id="businessProfileForm" class="card">
+        <div class="form-section">Business information</div>
+        <div class="form-grid">
+          <div class="field"><label>Registered business name *</label><input name="legalName" required placeholder="Registered legal name"></div>
+          <div class="field"><label>Trading name</label><input name="tradingName" placeholder="Name customers know"></div>
+          <div class="field"><label>Registration number</label><input name="registration" placeholder="CIPC number, if applicable"></div>
+          <div class="field"><label>Industry / sector *</label><select name="industry" required>
+            <option value="">Select sector</option><option>Retail and wholesale</option><option>Professional services</option>
+            <option>Hospitality and tourism</option><option>Property and construction</option>
+            <option>Manufacturing and distribution</option><option>Education and training</option>
+            <option>Non-profit / community organisation</option><option>Technology and digital</option><option>Other</option>
+          </select></div>
+          <div class="field"><label>Business size</label><select name="size">
+            <option value="">Select size</option><option>Solo / self-employed</option><option>2–5 employees</option>
+            <option>6–20 employees</option><option>21–50 employees</option><option>51–200 employees</option><option>More than 200 employees</option>
+          </select></div>
+          <div class="field"><label>Year established</label><input name="yearEstablished" type="number" min="1900" max="2099" placeholder="e.g. 2020"></div>
+        </div>
+        <div class="field"><label>Business description</label><textarea name="description" placeholder="Tell us what your business does, its products or services and who it serves."></textarea></div>
+
+        <div class="form-section">Primary contact</div>
+        <div class="form-grid">
+          <div class="field"><label>Contact person *</label><input name="contact" required></div>
+          <div class="field"><label>Position / role</label><input name="position" placeholder="Owner, manager, administrator..."></div>
+          <div class="field"><label>Business email *</label><input name="email" type="email" required></div>
+          <div class="field"><label>Telephone *</label><input name="phone" type="tel" required></div>
+        </div>
+
+        <div class="form-section">Location and online presence</div>
+        <div class="form-grid">
+          <div class="field"><label>Physical address</label><input name="address"></div>
+          <div class="field"><label>City / town</label><input name="city"></div>
+          <div class="field"><label>Province</label><select name="province">
+            <option value="">Select province</option><option>KwaZulu-Natal</option><option>Eastern Cape</option>
+            <option>Free State</option><option>Gauteng</option><option>Limpopo</option><option>Mpumalanga</option>
+            <option>Northern Cape</option><option>North West</option><option>Western Cape</option></select></div>
+          <div class="field"><label>Website</label><input name="website" type="url" placeholder="https://"></div>
+          <div class="field"><label>Social media links</label><input name="social" placeholder="LinkedIn, Facebook, Instagram"></div>
+          <div class="field"><label>Operating areas</label><input name="operatingAreas" placeholder="e.g. Pietermaritzburg, Durban, remote"></div>
+        </div>
+
+        <div class="form-section">Business support preferences</div>
+        <div class="field">
+          <label>Services you may need</label>
+          <div class="chips">
+            <label class="chip-opt"><input type="checkbox" name="needs" value="Administrative assistance"> Administrative assistance</label>
+            <label class="chip-opt"><input type="checkbox" name="needs" value="Marketing and social media"> Marketing and social media</label>
+            <label class="chip-opt"><input type="checkbox" name="needs" value="Research and data"> Research and data</label>
+            <label class="chip-opt"><input type="checkbox" name="needs" value="Finance administration"> Finance administration</label>
+            <label class="chip-opt"><input type="checkbox" name="needs" value="Project coordination"> Project coordination</label>
+            <label class="chip-opt"><input type="checkbox" name="needs" value="AI and digital support"> AI and digital support</label>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field"><label>Preferred work arrangement</label><select name="workMode">
+            <option>Flexible / to be discussed</option><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div>
+          <div class="field"><label>Preferred communication</label><select name="communication">
+            <option>Email</option><option>Telephone</option><option>WhatsApp</option></select></div>
+        </div>
+
+        <div class="form-section">Billing details</div>
+        <div class="form-grid">
+          <div class="field"><label>Invoice recipient</label><input name="invoiceRecipient" placeholder="Person / department"></div>
+          <div class="field"><label>Billing email</label><input name="billingEmail" type="email"></div>
+          <div class="field"><label>Billing address</label><input name="billingAddress"></div>
+          <div class="field"><label>VAT registered?</label><select name="vatRegistered">
+            <option>No / not specified</option><option>Yes</option><option>Not applicable</option></select></div>
+          <div class="field"><label>VAT number (if applicable)</label><input name="vatNumber"></div>
+        </div>
+
+        <div class="notice">Only provide information needed to manage your Taskbridge account and projects. Supporting registration documents can be requested securely if verification is required.</div>
+        <button class="btn" type="submit">Save business profile</button>
+      </form>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="view" id="view-payments">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">SECURE BILLING CENTRE</div>
+          <h1 class="h1">Payments &amp; billing</h1>
+          <p class="sub">View quotations, invoices and payment records in your Taskbridge account.</p>
+        </div>
+        <button class="btn ghost" onclick="openModal('paymentModal')">+ Record a demo payment</button>
+      </div>
+      <div class="notice warn">Demo mode — no money is being collected. A live payment gateway must be connected and tested before accepting real payments.</div>
+      <div class="cards">
+        <div class="card"><div class="stat-label">Outstanding balance</div><div class="stat-num" id="outstanding" style="margin-top:8px">R0.00</div></div>
+        <div class="card"><div class="stat-label">Paid in this demo</div><div class="stat-num" id="paidTotal" style="margin-top:8px">R0.00</div></div>
+        <div class="card"><div class="stat-label">Invoices</div><div class="stat-num" id="invoiceCount" style="margin-top:8px">2</div></div>
+        <div class="card"><div class="stat-label">Payment method</div><div class="stat-num" style="margin-top:8px;font-size:17px">Gateway-ready</div></div>
+      </div>
+      <div class="card">
+        <div class="panel-head"><h2>Invoices and transactions</h2><span class="muted">South African rand (ZAR)</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Reference</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="invoiceRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENT / OPPORTUNITIES -->
+    <section class="view" id="view-talent">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow" id="talentEyebrow">TALENT &amp; EXPERIENCE</div>
+          <h1 class="h1" id="talentTitle">Find talent</h1>
+          <p class="sub" id="talentSub">Shortlists are built from verified experience and reviewed by a person before they reach you.</p>
+        </div>
+        <button class="btn ghost" onclick="toast('Matching results are illustrative in this prototype.')">Refine criteria</button>
+      </div>
+      <div class="card" id="talentContent"></div>
+    </section>
+
+    <!-- PASSPORT -->
+    <section class="view" id="view-passport">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">SKILLS THAT TRAVEL WITH YOU</div>
+          <h1 class="h1">Experience Passport</h1>
+          <p class="sub">A record of what you have done, what you can demonstrate and what you have learned.</p>
+        </div>
+        <button class="btn" onclick="openModal('experienceModal')">+ Add experience</button>
+      </div>
+      <div class="card">
+        <div class="panel-head"><h2>Experience record</h2><span class="status neutral">Illustrative record</span></div>
+        <div id="experienceRows"></div>
+        <div class="row"><div><h3>Community event coordination</h3><p>Volunteer experience · Planning, communication and coordination</p><p>Evidence: event plan · Verification: awaiting review</p></div><span class="status pending">Self-reported</span></div>
+        <div class="row"><div><h3>Customer support in family business</h3><p>Informal work · Customer service, cash handling and record keeping</p><p>Evidence: reference available · Verification: pending</p></div><span class="status review">Evidence submitted</span></div>
+        <div class="row"><div><h3>Social media content project</h3><p>Project contribution · Canva, content planning and engagement</p><p>Supervisor confirmation recorded</p></div><span class="status">Supervisor verified</span></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">ACCOUNT SETTINGS</div>
+          <h1 class="h1">My profile</h1>
+          <p class="sub">Manage your Taskbridge account and workspace preferences.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="field"><label>Display name</label><input value="Taskbridge Demo Account" id="displayName"></div>
+          <div class="field"><label>Account type</label><select id="accountType"><option>Business</option><option>Individual</option></select></div>
+          <div class="field"><label>Email address</label><input value="hello@example.co.za" type="email"></div>
+          <div class="field"><label>Location</label><input value="KwaZulu-Natal, South Africa"></div>
+        </div>
+        <button class="btn" onclick="toast('Profile settings saved in this demo session.')">Save changes</button>
+        <div class="notice">This prototype uses local demo data only. It does not yet create secure user accounts or store information on a server.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="projectModal"><div class="modal">
+  <div class="modal-head"><div><h2>Submit a project request</h2><p>Tell us the outcome you need — we scope the rest.</p></div><button class="close" onclick="closeModal('projectModal')">×</button></div>
+  <form id="projectForm">
+    <div class="form-grid">
+      <div class="field"><label>Project title *</label><input name="title" required placeholder="e.g. Customer database update"></div>
+      <div class="field"><label>Service area *</label><select name="service" required><option value="">Select a service</option>
+        <option>Administrative assistance</option><option>Marketing and social media</option><option>Research and data capturing</option>
+        <option>Finance administration</option><option>Project coordination</option><option>AI and digital support</option></select></div>
+    </div>
+    <div class="field"><label>What work needs to be done? *</label><textarea name="description" required placeholder="Describe the business need, tasks and expected result..."></textarea></div>
+    <div class="form-grid">
+      <div class="field"><label>Preferred completion date</label><input type="date" name="due"></div>
+      <div class="field"><label>Indicative budget (ZAR)</label><input type="number" min="0" name="budget" placeholder="e.g. 12000"></div>
+    </div>
+    <div class="field"><label>Work arrangement</label><select name="location"><option>Flexible / to be discussed</option><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div>
+    <div class="notice">Submitting a request does not create a contract or charge your business. Taskbridge reviews the brief and prepares a scope and quotation.</div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('projectModal')">Cancel</button><button class="btn" type="submit">Send project request</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="paymentModal"><div class="modal">
+  <div class="modal-head"><div><h2>Demo payment record</h2><p>Simulated transaction for demonstration purposes.</p></div><button class="close" onclick="closeModal('paymentModal')">×</button></div>
+  <form id="paymentForm">
+    <div class="notice warn">This is a simulation only. Do not enter real card or bank details.</div>
+    <div class="field"><label>Invoice reference</label><select name="ref"><option>TB-INV-001</option><option>TB-INV-002</option></select></div>
+    <div class="field"><label>Amount (ZAR)</label><input name="amount" type="number" min="1" step="0.01" required placeholder="e.g. 5000"></div>
+    <div class="field"><label>Demo payment method</label><select name="method"><option>Card payment (simulation)</option><option>EFT payment (simulation)</option></select></div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('paymentModal')">Cancel</button><button class="btn" type="submit">Simulate payment</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="experienceModal"><div class="modal">
+  <div class="modal-head"><div><h2>Add formal or informal experience</h2><p>All work counts — paid, unpaid, formal or not.</p></div><button class="close" onclick="closeModal('experienceModal')">×</button></div>
+  <form id="experienceForm">
+    <div class="field"><label>Experience or activity *</label><input name="title" required placeholder="e.g. Helped manage a family shop"></div>
+    <div class="form-grid">
+      <div class="field"><label>Experience type</label><select name="type"><option>Informal work</option><option>Volunteering</option><option>Self-employment</option><option>Formal employment</option><option>Academic project</option><option>Community leadership</option><option>Personal project</option></select></div>
+      <div class="field"><label>Skills developed</label><input name="skills" placeholder="e.g. customer service, records"></div>
+    </div>
+    <div class="field"><label>What did you do? *</label><textarea name="description" required placeholder="Describe your responsibilities and what you achieved..."></textarea></div>
+    <div class="notice">New entries begin as self-reported. Taskbridge can review evidence and seek verification later.</div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('experienceModal')">Cancel</button><button class="btn" type="submit">Save experience</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="helpModal"><div class="modal">
+  <div class="modal-head"><div><h2>Taskbridge support</h2><p>We are building this platform in stages.</p></div><button class="close" onclick="closeModal('helpModal')">×</button></div>
+  <p class="muted">The support area will eventually connect to Taskbridge's helpdesk, with ticket history and response times visible in your workspace.</p>
+  <div class="notice">For now, use the dashboard to explore the main workflows and test the sample forms.</div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal('helpModal')">Got it</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- icons ---------- */
+const S='stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const I={
+ home:`<svg viewBox="0 0 24 24" ${S}><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>`,
+ building:`<svg viewBox="0 0 24 24" ${S}><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h6"/></svg>`,
+ folder:`<svg viewBox="0 0 24 24" ${S}><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+ card:`<svg viewBox="0 0 24 24" ${S}><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>`,
+ users:`<svg viewBox="0 0 24 24" ${S}><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 7.2a3 3 0 0 1 0 5.6M18 20c0-2.4-1-4.2-2.6-5.2"/></svg>`,
+ user:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6"/></svg>`,
+ badge:`<svg viewBox="0 0 24 24" ${S}><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>`,
+ search:`<svg viewBox="0 0 24 24" ${S}><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>`,
+ check:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>`
+};
+document.body.innerHTML=document.body.innerHTML
+ .replace('${ICON_FOLDER}',I.folder).replace('${ICON_CARD}',I.card)
+ .replace('${ICON_USERS}',I.users).replace('${ICON_CHECK}',I.check);
+
+/* ---------- data ---------- */
+const demoProjects=[
+ {id:'TB-PRJ-001',title:'Customer database update',service:'Administrative assistance',status:'In progress',due:'12 Dec 2026'},
+ {id:'TB-PRJ-002',title:'Social media content plan',service:'Marketing and social media',status:'Awaiting approval',due:'18 Dec 2026'}];
+const demoInvoices=[
+ {ref:'TB-INV-001',desc:'Business support project deposit',amount:6500,status:'Awaiting payment'},
+ {ref:'TB-INV-002',desc:'Social media project quotation',amount:4200,status:'Quotation issued'}];
+
+let projects=JSON.parse(localStorage.getItem('tb_projects')||'null')||demoProjects;
+let invoiceData=JSON.parse(localStorage.getItem('tb_invoices')||'null')||demoInvoices;
+let paid=JSON.parse(localStorage.getItem('tb_paid')||'[]');
+let experiences=JSON.parse(localStorage.getItem('tb_experiences')||'[]');
+let role='business';
+
+function save(){
+ localStorage.setItem('tb_projects',JSON.stringify(projects));
+ localStorage.setItem('tb_invoices',JSON.stringify(invoiceData));
+ localStorage.setItem('tb_paid',JSON.stringify(paid));
+ localStorage.setItem('tb_experiences',JSON.stringify(experiences));
+}
+function money(n){return 'R'+Number(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function $(id){return document.getElementById(id)}
+
+/* ---------- navigation ---------- */
+function renderNav(){
+ const items=role==='business'
+  ?[['overview',I.home,'Overview'],['business-profile',I.building,'Business profile'],['projects',I.folder,'Projects'],['payments',I.card,'Payments & billing'],['talent',I.users,'Find talent']]
+  :[['overview',I.home,'Overview'],['passport',I.badge,'Experience Passport'],['talent',I.search,'Find opportunities'],['projects',I.folder,'My projects'],['profile',I.user,'My profile']];
+ $('navItems').innerHTML=items.map(([id,ico,label])=>
+  `<button class="nav" data-view="${id}" onclick="showView('${id}')">${ico}${label}</button>`).join('');
+}
+function showView(v){
+ if(role==='talent'&&v==='payments'){toast('Payments and billing are available in the business workspace only.');return}
+ if(role==='business'&&(v==='profile'||v==='passport')){toast('This section is available in the individual workspace.');return}
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ $('view-'+v).classList.add('active');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+ closeMenu();window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='projects')renderProjects();
+ if(v==='payments')renderInvoices();
+ if(v==='passport')renderExperiences();
+}
+function toggleMenu(){$('sidebar').classList.toggle('open');$('scrim').classList.toggle('open')}
+function closeMenu(){$('sidebar').classList.remove('open');$('scrim').classList.remove('open')}
+
+function setRole(r){
+ role=r;
+ $('roleBusiness').classList.toggle('active',r==='business');
+ $('roleTalent').classList.toggle('active',r==='talent');
+ $('mRoleBusiness').classList.toggle('active',r==='business');
+ $('mRoleTalent').classList.toggle('active',r==='talent');
+ const biz=r==='business';
+ $('sideLabel').textContent=biz?'BUSINESS WORKSPACE':'INDIVIDUAL WORKSPACE';
+ $('welcomeTitle').textContent=biz?'Welcome back, Business Partner':'Welcome back, Thandi';
+ $('welcomeSub').textContent=biz?'Manage projects, access support and keep track of payments.':'Discover opportunities, record your experience and grow your skills.';
+ $('primaryAction').textContent=biz?'+ Submit a project':'+ Add experience';
+ $('heroTitle').textContent=biz?'Your next project starts here.':'Your experience is your starting point.';
+ $('heroText').textContent=biz?'Tell us what your business needs. We help define the work, match the right people and coordinate delivery.':'Capture what you have done — including informal work, volunteering and personal projects — and turn it into verified proof.';
+ $('heroButton').textContent=biz?'Submit a project →':'Add experience →';
+ $('statProjects').textContent=biz?projects.filter(p=>p.status==='In progress').length:projects.length;
+ $('statDueLabel').textContent=biz?'Outstanding payments':'Experience entries';
+ $('statDue').textContent=biz?money(invoiceData.filter(i=>i.status!=='Paid').reduce((s,i)=>s+i.amount,0)):experiences.length+3;
+ $('statMatchesLabel').textContent=biz?'Potential talent matches':'Suggested opportunities';
+ $('statMatches').textContent=biz?'4':'3';
+ $('statDone').textContent=biz?'3':'1';
+ $('mainPanelTitle').textContent=biz?'Recent projects':'Suggested opportunities';
+ $('projectsSub').textContent=biz?'Submit a business requirement and manage delivery in one place.':'Explore opportunities that may match your skills and experience.';
+ $('newProjectBtn').textContent=biz?'+ Submit a project':'+ Find opportunities';
+ $('talentEyebrow').textContent=biz?'TALENT & EXPERIENCE':'OPPORTUNITIES';
+ $('talentTitle').textContent=biz?'Find talent':'Find opportunities';
+ $('talentSub').textContent=biz?'Shortlists are built from verified experience and reviewed by a person before they reach you.':'Explore projects that may match your skills, interests and experience.';
+ renderNav();loadBusinessProfile();renderProjects();renderInvoices();renderRecent();renderTalentContent();renderExperiences();
+ showView('overview');
+}
+
+/* ---------- rendering ---------- */
+function renderRecent(){
+ const el=$('recentProjects');
+ if(role==='business'){
+  el.innerHTML=projects.slice(0,4).map(p=>
+   `<div class="row"><div><h3>${esc(p.title)}</h3><p>${esc(p.service)} · Due ${esc(p.due||'To be confirmed')}</p></div>
+    <span class="status ${p.status==='Awaiting approval'?'pending':p.status==='Submitted for review'?'review':''}">${esc(p.status)}</span></div>`
+  ).join('')||'<div class="empty"><b>No projects yet</b>Submit your first brief to get started.</div>';
+ }else{
+  el.innerHTML=`<div class="row"><div><h3>Social media support</h3><p>Marketing · Content planning · 10 hours</p></div><span class="status">Strong match</span></div>
+   <div class="row"><div><h3>Customer database update</h3><p>Administration · Data capturing · 12 hours</p></div><span class="status review">Good match</span></div>
+   <div class="row"><div><h3>Community research assistant</h3><p>Research · Communication · 8 hours</p></div><span class="status neutral">Worth exploring</span></div>`;
+ }
+}
+function renderProjects(){
+ $('projectCount').textContent=projects.length+' records';
+ $('projectRows').innerHTML=projects.map(p=>
+  `<tr><td><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.id)}</span></td>
+   <td>${esc(p.service)}</td>
+   <td><span class="status ${p.status==='Awaiting approval'?'pending':p.status==='Submitted for review'?'review':''}">${esc(p.status)}</span></td>
+   <td>${esc(p.due||'To be confirmed')}</td>
+   <td><button class="btn ghost sm" onclick="toast('Project details view will be added in the next build.')">View</button></td></tr>`
+ ).join('')||'<tr><td colspan="5" class="empty"><b>No projects submitted yet</b>Your project register will appear here.</td></tr>';
+ renderRecent();
+}
+function renderInvoices(){
+ const due=invoiceData.filter(i=>i.status!=='Paid').reduce((s,i)=>s+i.amount,0);
+ $('outstanding').textContent=money(due);
+ $('paidTotal').textContent=money(paid.reduce((s,p)=>s+p.amount,0));
+ $('invoiceCount').textContent=invoiceData.length;
+ $('invoiceRows').innerHTML=invoiceData.map(i=>
+  `<tr><td><strong>${esc(i.ref)}</strong></td><td>${esc(i.desc)}</td><td><strong>${money(i.amount)}</strong></td>
+   <td><span class="status ${i.status==='Paid'?'':'pending'}">${esc(i.status)}</span></td>
+   <td>${i.status==='Paid'?'<span class="muted">Receipt recorded</span>':`<button class="btn sm" onclick="payInvoice('${i.ref}')">Pay invoice</button>`}</td></tr>`
+ ).join('');
+}
+function renderExperiences(){
+ const el=$('experienceRows');if(!el)return;
+ el.innerHTML=experiences.map(e=>
+  `<div class="row"><div><h3>${esc(e.title)}</h3><p>${esc(e.type)}${e.skills?' · '+esc(e.skills):''}</p>
+   <p>${esc((e.description||'').slice(0,110))}${(e.description||'').length>110?'…':''}</p></div>
+   <span class="status pending">Self-reported</span></div>`).join('');
+}
+function renderTalentContent(){
+ const el=$('talentContent');if(!el)return;
+ if(role==='business'){
+  el.innerHTML=`<div class="panel-head"><h2>Illustrative talent profiles</h2><span class="status">Human-reviewed matching</span></div>
+   <div class="row"><div><h3>Thandi M. · Administration &amp; customer service</h3><p>Family business support · customer enquiries · stock records · community volunteering</p></div><span class="status pending">Informal experience</span></div>
+   <div class="row"><div><h3>Ayanda K. · Marketing &amp; digital content</h3><p>Freelance content creation · Canva · social media coordination</p></div><span class="status review">Evidence-backed</span></div>
+   <div class="row"><div><h3>Sipho N. · Research &amp; data</h3><p>Academic research · spreadsheet work · survey support</p></div><span class="status">Formal experience</span></div>
+   <div class="notice">Fictional demonstration profiles only. Real profiles and matching require registered users and verification.</div>`;
+ }else{
+  const op=(t,d)=>`<div class="row"><div><h3>${t}</h3><p>${d}</p></div><button class="btn ghost sm" onclick="toast('This sample opportunity is not accepting real applications yet.')">View</button></div>`;
+  el.innerHTML=`<div class="panel-head"><h2>Suggested opportunities</h2><span class="status">Illustrative listings</span></div>`
+   +op('Social media support assistant','Marketing · Canva · Content planning · Project-based')
+   +op('Customer database update','Administration · Data capturing · Attention to detail')
+   +op('Community research assistant','Research · Communication · Survey support')
+   +`<div class="notice">These are fictional demonstration opportunities. Applications will be enabled after the platform's account and project workflows are connected.</div>`;
+ }
+}
+function loadBusinessProfile(){
+ const data=JSON.parse(localStorage.getItem('tb_business_profile')||'{}');
+ const form=$('businessProfileForm');if(!form)return;
+ Object.entries(data).forEach(([key,value])=>{
+  form.querySelectorAll(`[name="${key}"]`).forEach(el=>{
+   if(el.type==='checkbox')el.checked=Array.isArray(value)&&value.includes(el.value);
+   else el.value=value??'';
+  });
+ });
+}
+
+/* ---------- actions ---------- */
+function primaryAction(){role==='business'?openProjectModal():openModal('experienceModal')}
+function openProjectModal(){role==='business'?openModal('projectModal'):showView('talent')}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function payInvoice(ref){
+ const inv=invoiceData.find(i=>i.ref===ref);if(!inv)return;
+ document.querySelector('#paymentForm [name=ref]').value=ref;
+ document.querySelector('#paymentForm [name=amount]').value=inv.amount;
+ openModal('paymentModal');
+}
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)b.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));closeMenu()}});
+
+/* ---------- forms ---------- */
+$('businessProfileForm').addEventListener('submit',e=>{
+ e.preventDefault();const fd=new FormData(e.target),data={};
+ for(const [k,v] of fd.entries()){if(k==='needs'){(data.needs??=[]).push(v)}else data[k]=v}
+ localStorage.setItem('tb_business_profile',JSON.stringify(data));
+ toast('Business profile saved in this browser demo.');
+});
+$('projectForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ projects.unshift({id:'TB-PRJ-'+String(Date.now()).slice(-6),title:d.get('title'),service:d.get('service'),
+  status:'Submitted for review',due:d.get('due')||'To be confirmed',description:d.get('description'),budget:d.get('budget')});
+ save();e.target.reset();closeModal('projectModal');renderProjects();
+ toast('Project request saved in this demo. No contract or payment has been created.');
+});
+$('paymentForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target),ref=d.get('ref'),amount=Number(d.get('amount'));
+ const inv=invoiceData.find(i=>i.ref===ref);
+ if(!inv||!amount||amount>inv.amount){toast('Enter a valid amount up to the invoice balance.');return}
+ paid.push({ref,amount,method:d.get('method'),date:new Date().toISOString()});
+ inv.status=amount===inv.amount?'Paid':'Partially paid';
+ if(amount<inv.amount)inv.amount-=amount;
+ save();e.target.reset();closeModal('paymentModal');renderInvoices();
+ toast('Demo payment recorded only. No money was transferred.');
+});
+$('experienceForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ experiences.unshift({title:d.get('title'),type:d.get('type'),skills:d.get('skills'),
+  description:d.get('description'),status:'Self-reported'});
+ save();e.target.reset();closeModal('experienceModal');renderExperiences();
+ toast('Experience saved in this browser demo.');
+});
+
+/* ---------- init ---------- */
+setRole('business');
+</script>
+</body>
+</html>
