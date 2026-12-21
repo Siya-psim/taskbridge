@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taskbridge — Work. Learn. Grow.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,6 +238,160 @@ h1,h2,h3{margin:0}
 .mobile-roles button{flex:1;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);
   padding:10px;font-size:13px;font-weight:600;color:var(--muted)}
 .mobile-roles button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ===== ADMIN COMMAND CENTRE ===== */
+.sidebar.admin{background:linear-gradient(170deg,#1a1033,#2a1b4d)}
+.sidebar.admin .nav.active::before{background:#a78bfa}
+.sidebar.admin .nav.active svg{color:#c4b5fd}
+.admin-badge{background:#ede9fe;color:#5b21b6}
+.demo-flag{display:inline-flex;align-items:center;gap:6px;background:#fff7ed;color:#9a3412;
+  border:1px solid #fed7aa;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:600}
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filterbar input,.filterbar select{border:1px solid #dce5ee;border-radius:var(--r-sm);
+  padding:10px 13px;font-size:14px;outline:none;background:#fff;min-width:0}
+.filterbar input{flex:1 1 220px}
+.filterbar select{flex:0 1 180px}
+.filterbar input:focus,.filterbar select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(14,155,104,.12)}
+.rec{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line-soft);
+  border-radius:var(--r-md);margin-bottom:8px;background:#fff;transition:.15s;text-align:left;width:100%}
+.rec:hover{border-color:#d7e3ee;background:#fafcfe}
+.rec-av{width:40px;height:40px;border-radius:11px;background:#eef3f8;color:var(--navy-500);
+  display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.rec-main{flex:1;min-width:0}
+.rec-main h3{font-size:14px;color:var(--navy);font-weight:600;margin-bottom:3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-main p{margin:0;color:var(--muted);font-size:12.5px}
+.rec-side{display:flex;align-items:center;gap:10px;flex:none}
+.rec-amt{font-weight:700;color:var(--navy);font-size:14px}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-md)}
+.chart-box h3{font-size:14px;color:var(--navy);margin-bottom:4px}
+.chart-box .cap{font-size:12px;color:var(--muted);margin-bottom:16px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:6px}
+.hbar{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:13px}
+.hbar .lbl{width:150px;color:var(--muted);flex:none;font-size:12.5px}
+.hbar .track{flex:1;height:9px;background:#eef2f6;border-radius:99px;overflow:hidden}
+.hbar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),#4fd1a0);
+  transition:width .6s cubic-bezier(.4,0,.2,1)}
+.hbar .val{width:40px;text-align:right;font-weight:700;color:var(--navy);flex:none}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--green)}
+.tl-item strong{display:block;font-size:13px;color:var(--navy);font-weight:600}
+.tl-item span{font-size:12px;color:var(--muted)}
+.tl-item em{font-size:11px;color:var(--faint);font-style:normal;display:block;margin-top:2px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:9px 14px;font-size:13.5px;margin:4px 0 18px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;color:var(--ink);font-weight:500}
+.act-row{display:flex;gap:9px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line-soft);margin-top:4px}
+.match{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:14px;margin-bottom:10px}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+.match-why{font-size:12.5px;color:var(--muted);line-height:1.5}
+.match-why b{color:var(--green-600);font-weight:600}
+.score{font-size:11px;font-weight:700;color:var(--navy);background:#eef3f8;border-radius:999px;padding:5px 10px}
+@media(max-width:760px){
+  .chart-grid{grid-template-columns:1fr}
+  .hbar .lbl{width:100px}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dt{font-size:11.5px;margin-top:9px}
+  .rec-side{flex-direction:column;align-items:flex-end;gap:5px}
+}
+
+/* ===== MOBILE / iOS-INSPIRED LAYER ===== */
+:root{--safe-b:env(safe-area-inset-bottom,0px);--navh:calc(58px + env(safe-area-inset-bottom,0px))}
+
+.bottomnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:25;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding-bottom:var(--safe-b);
+  transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.bottomnav.hidden{transform:translateY(110%)}
+.bottomnav ul{display:flex;margin:0;padding:0;list-style:none}
+.bn{flex:1;border:0;background:transparent;padding:8px 2px 7px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;color:var(--faint);font-size:10px;font-weight:600;min-height:52px;
+  position:relative;transition:color .15s}
+.bn svg{width:21px;height:21px;transition:transform .2s cubic-bezier(.34,1.3,.64,1)}
+.bn.active{color:var(--green)}
+.bn.active svg{transform:translateY(-1px) scale(1.06)}
+.bn.active::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:22px;height:2.5px;border-radius:0 0 3px 3px;background:var(--green)}
+.bn:active{transform:scale(.94)}
+body.admin-mode .bn.active{color:#7c3aed}
+body.admin-mode .bn.active::after{background:#7c3aed}
+
+/* bottom sheet */
+.sheet-back{position:fixed;inset:0;background:rgba(7,25,43,.5);z-index:45;opacity:0;
+  pointer-events:none;transition:opacity .22s}
+.sheet-back.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:46;background:#fff;
+  border-radius:22px 22px 0 0;padding:10px 18px calc(22px + var(--safe-b));
+  transform:translateY(110%);transition:transform .3s cubic-bezier(.32,.72,0,1);
+  max-height:84vh;overflow-y:auto;box-shadow:0 -14px 40px rgba(6,26,45,.22)}
+.sheet.open{transform:none}
+.grab{width:38px;height:4px;border-radius:99px;background:#d7e0e8;margin:0 auto 16px}
+.sheet h3{font-size:15px;color:var(--navy);margin-bottom:14px;padding:0 2px}
+.sheet-item{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;
+  padding:14px 4px;border-bottom:1px solid var(--line-soft);font-size:15px;color:var(--ink);
+  font-weight:500;text-align:left}
+.sheet-item:last-child{border:0}
+.sheet-item svg{width:19px;height:19px;color:var(--muted);flex:none}
+.sheet-item:active{background:#f6f9fb}
+
+/* stepper */
+.stepper{display:flex;align-items:center;gap:6px;margin-bottom:22px}
+.stepper .sdot{flex:1;height:4px;border-radius:99px;background:#e6edf3;transition:background .3s}
+.stepper .sdot.done{background:var(--green)}
+.stepper .sdot.now{background:var(--navy)}
+.step-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.step-meta b{font-size:16px;color:var(--navy);letter-spacing:-.3px}
+.step-meta span{font-size:12px;color:var(--faint);font-weight:600}
+.step{display:none;animation:stepIn .26s cubic-bezier(.32,.72,0,1)}
+.step.on{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateX(12px)}}
+.step-nav{display:flex;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.step-nav .btn{flex:1;justify-content:center}
+.review-list{font-size:13.5px}
+.review-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;
+  border-bottom:1px solid var(--line-soft)}
+.review-list span{color:var(--muted);flex:none}
+.review-list b{text-align:right;font-weight:500}
+
+@media(max-width:760px){
+  .bottomnav{display:block}
+  .main{padding-bottom:calc(32px + var(--navh))}
+  .sidebar{padding-bottom:calc(20px + var(--safe-b))}
+  .toast{bottom:calc(14px + var(--navh));right:12px;left:12px;max-width:none}
+  /* modals become bottom sheets */
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{width:100%;max-height:90vh;border-radius:22px 22px 0 0;
+    padding:10px 18px calc(22px + var(--safe-b));animation:sheetUp .3s cubic-bezier(.32,.72,0,1)}
+  .modal::before{content:"";display:block;width:38px;height:4px;border-radius:99px;
+    background:#d7e0e8;margin:0 auto 14px}
+  .modal-actions{position:sticky;bottom:0;background:#fff;padding:14px 0 2px;margin-top:14px}
+  .modal-actions .btn{flex:1;justify-content:center}
+  /* tables restack as cards */
+  .table{min-width:0}
+  .table thead{display:none}
+  .table,.table tbody,.table tr,.table td{display:block;width:100%}
+  .table tr{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:13px;margin-bottom:10px}
+  .table tbody tr:hover{background:#fff}
+  .table td{border:0;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .table td::before{content:attr(data-label);color:var(--faint);font-size:11.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.5px;flex:none}
+  .table td:first-child{padding-top:0;display:block}
+  .table td:first-child::before{display:none}
+  .table td:last-child{padding-bottom:0}
+  .table td:last-child .btn{width:100%;justify-content:center;margin-top:4px}
+  .filterbar input,.filterbar select{flex:1 1 100%}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -255,6 +409,7 @@ h1,h2,h3{margin:0}
     <div class="segmented">
       <button id="roleBusiness" class="active" onclick="setRole('business')">Business</button>
       <button id="roleTalent" onclick="setRole('talent')">Individual</button>
+      <button id="roleAdmin" onclick="setRole('admin')">Admin</button>
     </div>
     <button class="btn ghost sm" onclick="openModal('helpModal')">Get support</button>
     <button class="btn ghost sm menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
@@ -279,6 +434,7 @@ h1,h2,h3{margin:0}
     <div class="mobile-roles">
       <button id="mRoleBusiness" class="active" onclick="setRole('business')">Business view</button>
       <button id="mRoleTalent" onclick="setRole('talent')">Individual view</button>
+      <button id="mRoleAdmin" onclick="setRole('admin')">Admin view</button>
     </div>
 
     <!-- OVERVIEW -->
@@ -303,25 +459,25 @@ h1,h2,h3{margin:0}
 
       <div class="cards">
         <div class="card">
-          <div class="stat-top"><span class="stat-icon">${ICON_FOLDER}</span><span class="status">Live</span></div>
+          <div class="stat-top"><span class="stat-icon" data-icon="folder"></span><span class="status">Live</span></div>
           <div class="stat-num" id="statProjects">2</div>
           <div class="stat-label">Active projects</div>
           <div class="stat-note"><b>+1</b> since last month</div>
         </div>
         <div class="card">
-          <div class="stat-top"><span class="stat-icon amber">${ICON_CARD}</span><span class="status pending">Action needed</span></div>
+          <div class="stat-top"><span class="stat-icon amber" data-icon="card"></span><span class="status pending">Action needed</span></div>
           <div class="stat-num" id="statDue">R0</div>
           <div class="stat-label" id="statDueLabel">Outstanding payments</div>
           <div class="stat-note">2 invoices open</div>
         </div>
         <div class="card">
-          <div class="stat-top"><span class="stat-icon navy">${ICON_USERS}</span></div>
+          <div class="stat-top"><span class="stat-icon navy" data-icon="users"></span></div>
           <div class="stat-num" id="statMatches">4</div>
           <div class="stat-label" id="statMatchesLabel">Potential talent matches</div>
           <div class="stat-note">Human-reviewed shortlist</div>
         </div>
         <div class="card">
-          <div class="stat-top"><span class="stat-icon">${ICON_CHECK}</span></div>
+          <div class="stat-top"><span class="stat-icon" data-icon="check"></span></div>
           <div class="stat-num" id="statDone">3</div>
           <div class="stat-label">Completed projects</div>
           <div class="stat-note"><b>100%</b> delivered on brief</div>
@@ -461,7 +617,7 @@ h1,h2,h3{margin:0}
           <h1 class="h1">Payments &amp; billing</h1>
           <p class="sub">View quotations, invoices and payment records in your Taskbridge account.</p>
         </div>
-        <button class="btn ghost" onclick="openModal('paymentModal')">+ Record a demo payment</button>
+        <button class="btn ghost" onclick="openPaymentModal()">+ Record a demo payment</button>
       </div>
       <div class="notice warn">Demo mode — no money is being collected. A live payment gateway must be connected and tested before accepting real payments.</div>
       <div class="cards">
@@ -507,9 +663,6 @@ h1,h2,h3{margin:0}
       <div class="card">
         <div class="panel-head"><h2>Experience record</h2><span class="status neutral">Illustrative record</span></div>
         <div id="experienceRows"></div>
-        <div class="row"><div><h3>Community event coordination</h3><p>Volunteer experience · Planning, communication and coordination</p><p>Evidence: event plan · Verification: awaiting review</p></div><span class="status pending">Self-reported</span></div>
-        <div class="row"><div><h3>Customer support in family business</h3><p>Informal work · Customer service, cash handling and record keeping</p><p>Evidence: reference available · Verification: pending</p></div><span class="status review">Evidence submitted</span></div>
-        <div class="row"><div><h3>Social media content project</h3><p>Project contribution · Canva, content planning and engagement</p><p>Supervisor confirmation recorded</p></div><span class="status">Supervisor verified</span></div>
       </div>
     </section>
 
@@ -532,6 +685,20 @@ h1,h2,h3{margin:0}
         <button class="btn" onclick="toast('Profile settings saved in this demo session.')">Save changes</button>
         <div class="notice">This prototype uses local demo data only. It does not yet create secure user accounts or store information on a server.</div>
       </div>
+    </section>
+
+
+    <!-- ADMIN COMMAND CENTRE -->
+    <section class="view" id="view-admin">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow" id="adminEyebrow">ADMIN COMMAND CENTRE</div>
+          <h1 class="h1" id="adminTitle">Overview</h1>
+          <p class="sub" id="adminSub">Platform operations, oversight and quality control.</p>
+        </div>
+        <span class="demo-flag">● Illustrative data</span>
+      </div>
+      <div id="adminBody"></div>
     </section>
 
   </main>
@@ -563,7 +730,7 @@ h1,h2,h3{margin:0}
   <div class="modal-head"><div><h2>Demo payment record</h2><p>Simulated transaction for demonstration purposes.</p></div><button class="close" onclick="closeModal('paymentModal')">×</button></div>
   <form id="paymentForm">
     <div class="notice warn">This is a simulation only. Do not enter real card or bank details.</div>
-    <div class="field"><label>Invoice reference</label><select name="ref"><option>TB-INV-001</option><option>TB-INV-002</option></select></div>
+    <div class="field"><label>Invoice reference</label><select name="ref"></select></div>
     <div class="field"><label>Amount (ZAR)</label><input name="amount" type="number" min="1" step="0.01" required placeholder="e.g. 5000"></div>
     <div class="field"><label>Demo payment method</label><select name="method"><option>Card payment (simulation)</option><option>EFT payment (simulation)</option></select></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('paymentModal')">Cancel</button><button class="btn" type="submit">Simulate payment</button></div>
@@ -591,6 +758,18 @@ h1,h2,h3{margin:0}
   <div class="modal-actions"><button class="btn" onclick="closeModal('helpModal')">Got it</button></div>
 </div></div>
 
+<div class="modal-backdrop" id="detailModal"><div class="modal">
+  <div class="modal-head"><div><h2 id="detailTitle">Record</h2><p id="detailSub"></p></div>
+  <button class="close" onclick="closeModal('detailModal')">×</button></div>
+  <div id="detailBody"></div>
+</div></div>
+
+<nav class="bottomnav" id="bottomnav" aria-label="Primary"><ul id="bnItems"></ul></nav>
+<div class="sheet-back" id="sheetBack" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div><h3 id="sheetTitle">More</h3><div id="sheetBody"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -607,207 +786,854 @@ const I={
  search:`<svg viewBox="0 0 24 24" ${S}><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>`,
  check:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>`
 };
-document.body.innerHTML=document.body.innerHTML
- .replace('${ICON_FOLDER}',I.folder).replace('${ICON_CARD}',I.card)
- .replace('${ICON_USERS}',I.users).replace('${ICON_CHECK}',I.check);
+/* ========== EXTRA ICONS ========== */
+Object.assign(I,{
+ shield:`<svg viewBox="0 0 24 24" ${S}><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/></svg>`,
+ chart:`<svg viewBox="0 0 24 24" ${S}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+ link:`<svg viewBox="0 0 24 24" ${S}><path d="M9 15l6-6"/><path d="M11 7l1.5-1.5a3.5 3.5 0 0 1 5 5L16 12"/><path d="M13 17l-1.5 1.5a3.5 3.5 0 0 1-5-5L8 12"/></svg>`,
+ rand:`<svg viewBox="0 0 24 24" ${S}><path d="M6 20V8h4a3 3 0 0 1 0 6H6"/><path d="M10 14l3 6M14 20V8h3"/><path d="M14 13h3"/></svg>`,
+ life:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8"/></svg>`,
+ clock:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+ alert:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg>`,
+ grid:`<svg viewBox="0 0 24 24" ${S}><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,
+ dots:`<svg viewBox="0 0 24 24" ${S}><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>`
+});
+/* static markup carries data-icon; filled here instead of rewriting document.body.innerHTML */
+function paintIcons(){document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=I[el.dataset.icon]||''})}
 
-/* ---------- data ---------- */
-const demoProjects=[
- {id:'TB-PRJ-001',title:'Customer database update',service:'Administrative assistance',status:'In progress',due:'12 Dec 2026'},
- {id:'TB-PRJ-002',title:'Social media content plan',service:'Marketing and social media',status:'Awaiting approval',due:'18 Dec 2026'}];
-const demoInvoices=[
- {ref:'TB-INV-001',desc:'Business support project deposit',amount:6500,status:'Awaiting payment'},
- {ref:'TB-INV-002',desc:'Social media project quotation',amount:4200,status:'Quotation issued'}];
+/* ========== SHARED DATA LAYER ========== */
+const DB_KEY='tb_db_v2';
+const SEED={
+ version:2,
+ businesses:[
+  {id:'BZ-001',name:'Umhlanga Dental Studio',industry:'Professional services',province:'KwaZulu-Natal',city:'Umhlanga',contact:'Dr N. Pillay',email:'admin@umhlangadental.co.za',size:'6–20 employees',status:'Verified',joined:'2026-08-14',notes:[]},
+  {id:'BZ-002',name:'Khanya Hardware',industry:'Retail and wholesale',province:'KwaZulu-Natal',city:'Pietermaritzburg',contact:'S. Mthembu',email:'sales@khanyahardware.co.za',size:'2–5 employees',status:'Verified',joined:'2026-09-02',notes:[]},
+  {id:'BZ-003',name:'Zenzele Logistics',industry:'Manufacturing and distribution',province:'Gauteng',city:'Germiston',contact:'P. Mokoena',email:'ops@zenzele.co.za',size:'21–50 employees',status:'Pending review',joined:'2026-12-09',notes:[]},
+  {id:'BZ-004',name:'Bokamoso Early Learning',industry:'Non-profit / community organisation',province:'Limpopo',city:'Polokwane',contact:'M. Rakgoale',email:'info@bokamoso.org.za',size:'2–5 employees',status:'More information required',joined:'2026-11-28',notes:[]},
+  {id:'BZ-005',name:'Cape Craft Collective',industry:'Retail and wholesale',province:'Western Cape',city:'Cape Town',contact:'J. Fourie',email:'hello@capecraft.co.za',size:'6–20 employees',status:'Pending review',joined:'2026-12-15',notes:[]}
+ ],
+ individuals:[
+  {id:'IN-001',name:'Thandi Mkhize',skills:['Administration','Customer service','Data capturing'],province:'KwaZulu-Natal',city:'Pietermaritzburg',workMode:'Hybrid',status:'Active',joined:'2026-07-21'},
+  {id:'IN-002',name:'Ayanda Khumalo',skills:['Marketing','Canva','Social media'],province:'KwaZulu-Natal',city:'Durban',workMode:'Remote',status:'Active',joined:'2026-08-30'},
+  {id:'IN-003',name:'Sipho Ndlovu',skills:['Research','Spreadsheets','Survey support'],province:'Gauteng',city:'Soweto',workMode:'Remote',status:'Active',joined:'2026-10-05'},
+  {id:'IN-004',name:'Lerato Dlamini',skills:['Bookkeeping','Invoicing','Administration'],province:'Free State',city:'Bloemfontein',workMode:'On-site',status:'Active',joined:'2026-11-11'},
+  {id:'IN-005',name:'Riaan van Wyk',skills:['Project coordination','Scheduling'],province:'Western Cape',city:'Stellenbosch',workMode:'Hybrid',status:'Pending review',joined:'2026-12-12'}
+ ],
+ projects:[
+  {id:'TB-PRJ-001',bizId:'BZ-002',title:'Customer database update',service:'Administrative assistance',status:'In progress',due:'2026-12-12',budget:6500,assigned:'IN-001',coordinator:'A. Naidoo',demo:true,
+   timeline:[{t:'2026-11-02',e:'Project submitted by Khanya Hardware'},{t:'2026-11-04',e:'Reviewed and approved by admin'},{t:'2026-11-07',e:'Thandi Mkhize matched and confirmed'},{t:'2026-11-18',e:'Milestone 1 delivered'}]},
+  {id:'TB-PRJ-002',bizId:'BZ-001',title:'Social media content plan',service:'Marketing and social media',status:'Under review',due:'2026-12-18',budget:4200,assigned:null,coordinator:null,demo:true,
+   timeline:[{t:'2026-12-08',e:'Project submitted by Umhlanga Dental Studio'}]},
+  {id:'TB-PRJ-003',bizId:'BZ-003',title:'Delivery route data capture',service:'Research and data capturing',status:'Submitted',due:'2027-01-20',budget:9800,assigned:null,coordinator:null,demo:true,
+   timeline:[{t:'2026-12-17',e:'Project submitted by Zenzele Logistics'}]},
+  {id:'TB-PRJ-004',bizId:'BZ-004',title:'Monthly bookkeeping support',service:'Finance administration',status:'Matching',due:'2027-01-05',budget:5400,assigned:null,coordinator:'A. Naidoo',demo:true,
+   timeline:[{t:'2026-12-01',e:'Project submitted by Bokamoso Early Learning'},{t:'2026-12-03',e:'Approved — moved to matching'}]},
+  {id:'TB-PRJ-005',bizId:'BZ-002',title:'Stock-take coordination',service:'Project coordination',status:'Completed',due:'2026-10-30',budget:7200,assigned:'IN-005',coordinator:'A. Naidoo',demo:true,
+   timeline:[{t:'2026-09-20',e:'Project submitted'},{t:'2026-10-30',e:'Completed and signed off'}]}
+ ],
+ experiences:[
+  {id:'EX-001',indId:'IN-001',title:'Customer support in family business',type:'Informal work',skills:'Customer service, cash handling, record keeping',description:'Handled daily counter sales, customer queries and end-of-day cash reconciliation for a family-run shop over three years.',evidence:'Written reference from owner',status:'Evidence submitted',demo:true},
+  {id:'EX-002',indId:'IN-001',title:'Community event coordination',type:'Volunteering',skills:'Planning, communication',description:'Coordinated logistics and volunteers for an annual community sports day of roughly 300 attendees.',evidence:'Event plan document',status:'Self-reported',demo:true},
+  {id:'EX-003',indId:'IN-002',title:'Social media content project',type:'Project contribution',skills:'Canva, content planning, engagement',description:'Produced and scheduled a month of social content for a small retailer, tracking reach and engagement.',evidence:'Supervisor confirmation',status:'Verified',demo:true},
+  {id:'EX-004',indId:'IN-003',title:'Household survey fieldwork',type:'Academic project',skills:'Research, data entry',description:'Collected and captured survey responses from 120 households for a university research project.',evidence:'Supervisor letter',status:'Under review',demo:true},
+  {id:'EX-005',indId:'IN-004',title:'Spaza shop bookkeeping',type:'Self-employment',skills:'Bookkeeping, invoicing',description:'Maintained books, invoices and supplier records for two informal traders.',evidence:'Sample ledgers',status:'Evidence submitted',demo:true}
+ ],
+ invoices:[
+  {ref:'TB-INV-001',bizId:'BZ-002',projectId:'TB-PRJ-001',desc:'Business support project deposit',amount:6500,paid:0,kind:'invoice',issued:'2026-11-05',demo:true},
+  {ref:'TB-QUO-002',bizId:'BZ-001',projectId:'TB-PRJ-002',desc:'Social media project quotation',amount:4200,paid:0,kind:'quotation',issued:'2026-12-09',demo:true},
+  {ref:'TB-INV-003',bizId:'BZ-002',projectId:'TB-PRJ-005',desc:'Stock-take coordination — final',amount:7200,paid:7200,kind:'invoice',issued:'2026-10-31',demo:true},
+  {ref:'TB-INV-004',bizId:'BZ-004',projectId:'TB-PRJ-004',desc:'Bookkeeping support — deposit',amount:2700,paid:1200,kind:'invoice',issued:'2026-12-04',demo:true}
+ ],
+ payments:[
+  {ref:'TB-INV-003',amount:7200,method:'EFT payment (simulation)',date:'2026-11-04'},
+  {ref:'TB-INV-004',amount:1200,method:'Card payment (simulation)',date:'2026-12-10'}
+ ],
+ tickets:[
+  {id:'TKT-101',from:'Khanya Hardware',subject:'Cannot download invoice PDF',category:'Billing',priority:'Medium',status:'In progress',assignee:'A. Naidoo',created:'2026-12-16',
+   thread:[{who:'Khanya Hardware',t:'2026-12-16',m:'The download button on TB-INV-001 does nothing.'},{who:'A. Naidoo',t:'2026-12-17',m:'Thanks — PDF export is still in development. We will email the invoice directly today.'}]},
+  {id:'TKT-102',from:'Thandi Mkhize',subject:'How do I add a reference letter?',category:'Experience Passport',priority:'Low',status:'Resolved',assignee:'A. Naidoo',created:'2026-12-11',
+   thread:[{who:'Thandi Mkhize',t:'2026-12-11',m:'I have a letter from my old employer. Where does it go?'},{who:'A. Naidoo',t:'2026-12-11',m:'Add the experience entry first, then reply to our confirmation email with the letter attached.'}]},
+  {id:'TKT-103',from:'Zenzele Logistics',subject:'Timeline for project approval',category:'Projects',priority:'High',status:'Open',assignee:'Unassigned',created:'2026-12-19',
+   thread:[{who:'Zenzele Logistics',t:'2026-12-19',m:'We submitted on the 17th and need to start in January. How long does review take?'}]}
+ ],
+ activity:[
+  {t:'2026-12-19 14:22',who:'System',e:'Support ticket TKT-103 opened by Zenzele Logistics'},
+  {t:'2026-12-17 09:05',who:'System',e:'Project TB-PRJ-003 submitted by Zenzele Logistics'},
+  {t:'2026-12-15 16:40',who:'System',e:'Business BZ-005 registered — Cape Craft Collective'},
+  {t:'2026-12-10 11:12',who:'A. Naidoo',e:'Payment of R 1 200.00 recorded against TB-INV-004'},
+  {t:'2026-12-03 10:30',who:'A. Naidoo',e:'Project TB-PRJ-004 approved and moved to matching'}
+ ],
+ registrations:[
+  {m:'Jul',biz:1,ind:2},{m:'Aug',biz:2,ind:3},{m:'Sep',biz:1,ind:2},
+  {m:'Oct',biz:2,ind:4},{m:'Nov',biz:3,ind:5},{m:'Dec',biz:4,ind:6}
+ ]
+};
 
-let projects=JSON.parse(localStorage.getItem('tb_projects')||'null')||demoProjects;
-let invoiceData=JSON.parse(localStorage.getItem('tb_invoices')||'null')||demoInvoices;
-let paid=JSON.parse(localStorage.getItem('tb_paid')||'[]');
-let experiences=JSON.parse(localStorage.getItem('tb_experiences')||'[]');
-let role='business';
-
-function save(){
- localStorage.setItem('tb_projects',JSON.stringify(projects));
- localStorage.setItem('tb_invoices',JSON.stringify(invoiceData));
- localStorage.setItem('tb_paid',JSON.stringify(paid));
- localStorage.setItem('tb_experiences',JSON.stringify(experiences));
+let DB;
+/* plain-JSON clone: the seed holds no dates, maps or undefined, so this works
+   and keeps the demo alive on older mobile browsers that lack structuredClone */
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function loadDB(){
+ try{const r=JSON.parse(localStorage.getItem(DB_KEY));
+  DB=(r&&r.version===SEED.version)?r:clone(SEED);}
+ catch(e){DB=clone(SEED);}
 }
-function money(n){return 'R'+Number(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){}}
+function resetDB(){DB=clone(SEED);saveDB();refreshAll();toast('Demo data reset to the original scenario.')}
+function logActivity(e,who){
+ DB.activity.unshift({t:new Date().toISOString().slice(0,16).replace('T',' '),who:who||'A. Naidoo',e});
+ DB.activity=DB.activity.slice(0,60);saveDB();
+}
+loadDB();
+
+/* ========== HELPERS ========== */
+let role='business',adminModule='overview';
+function money(n){return 'R '+Number(n||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function $(id){return document.getElementById(id)}
+function dt(s){if(!s)return 'To be confirmed';const d=new Date(s);
+ return isNaN(d)?s:d.toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'})}
+function initials(n){return String(n).split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+function biz(id){return DB.businesses.find(b=>b.id===id)||{name:'Unknown business',province:'—'}}
+function ind(id){return DB.individuals.find(i=>i.id===id)}
+function bal(i){return Math.max(0,i.amount-i.paid)}
+function invStatus(i){
+ if(i.kind==='quotation')return 'Quotation issued';
+ if(i.paid<=0)return 'Awaiting payment';
+ return bal(i)<=0?'Paid':'Partially paid';
+}
+const TONE={'Verified':'','Paid':'','Completed':'','Active':'','Approved':'','Resolved':'','In progress':'review',
+ 'Under review':'review','Matching':'review','Evidence submitted':'review','Closed':'neutral',
+ 'Pending review':'pending','Submitted':'pending','Awaiting payment':'pending','Partially paid':'pending',
+ 'Self-reported':'pending','Open':'pending','More information required':'pending','Additional evidence required':'pending',
+ 'Quotation issued':'neutral','On hold':'neutral','Rejected':'neutral','Cancelled':'neutral','Suspended':'neutral'};
+function badge(s){return `<span class="status ${TONE[s]??''}">${esc(s)}</span>`}
+function rec(onclick,av,title,sub,side){
+ return `<button class="rec" onclick="${onclick}"><span class="rec-av">${esc(av)}</span>
+  <span class="rec-main"><h3>${esc(title)}</h3><p>${sub}</p></span>
+  <span class="rec-side">${side}</span></button>`;
+}
+function openDetail(title,sub,body){
+ $('detailTitle').textContent=title;$('detailSub').textContent=sub||'';
+ $('detailBody').innerHTML=body;openModal('detailModal');
+}
+function refreshAll(){
+ renderProjects();renderInvoices();renderRecent();renderTalentContent();renderExperiences();
+ if(role==='admin')renderAdmin();else setStats();
+}
 
-/* ---------- navigation ---------- */
+/* ========== CHARTS (hand-rolled SVG) ========== */
+function lineChart(data,keys,colors){
+ const W=320,H=130,P=8,max=Math.max(...data.flatMap(d=>keys.map(k=>d[k])))*1.2||1;
+ const x=i=>P+i*((W-P*2)/(data.length-1)),y=v=>H-P-(v/max)*(H-P*2);
+ const paths=keys.map((k,ki)=>{
+  const pts=data.map((d,i)=>`${x(i)},${y(d[k])}`).join(' ');
+  return `<polyline points="${pts}" fill="none" stroke="${colors[ki]}" stroke-width="2.5"
+   stroke-linecap="round" stroke-linejoin="round"/>`+
+   data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[k])}" r="3" fill="${colors[ki]}"/>`).join('');
+ }).join('');
+ return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto" role="img">
+  ${[.25,.5,.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="#eef2f6" stroke-width="1"/>`).join('')}
+  ${paths}
+  ${data.map((d,i)=>`<text x="${x(i)}" y="${H+12}" font-size="9" fill="#8da0b2" text-anchor="middle">${d.m}</text>`).join('')}
+ </svg>`;
+}
+function barChart(items,color){
+ const W=320,H=130,P=8,max=Math.max(...items.map(i=>i.v))*1.15||1;
+ const bw=(W-P*2)/items.length;
+ return `<svg viewBox="0 0 ${W} ${H+20}" style="width:100%;height:auto" role="img">
+  ${items.map((it,i)=>{const h=(it.v/max)*(H-P*2),bx=P+i*bw+bw*.18,bwid=bw*.64;
+   return `<rect x="${bx}" y="${H-P-h}" width="${bwid}" height="${Math.max(h,2)}" rx="4" fill="${it.c||color}"/>
+    <text x="${bx+bwid/2}" y="${H-P-h-4}" font-size="9" fill="#16293d" font-weight="700" text-anchor="middle">${it.v}</text>
+    <text x="${bx+bwid/2}" y="${H+13}" font-size="8.5" fill="#8da0b2" text-anchor="middle">${esc(it.l)}</text>`;
+  }).join('')}
+ </svg>`;
+}
+function hbars(items){
+ const max=Math.max(...items.map(i=>i.v))||1;
+ return items.map(i=>`<div class="hbar"><span class="lbl">${esc(i.l)}</span>
+  <span class="track"><span class="fill" style="width:${(i.v/max)*100}%"></span></span>
+  <span class="val">${i.v}</span></div>`).join('');
+}
+
+/* ========== ADMIN COMMAND CENTRE ========== */
+const ADMIN_NAV=[
+ ['overview',()=>I.home,'Overview'],['businesses',()=>I.building,'Businesses'],
+ ['individuals',()=>I.users,'Individuals'],['projects',()=>I.folder,'Projects'],
+ ['matching',()=>I.link,'Matching'],['verification',()=>I.shield,'Verification'],
+ ['finance',()=>I.rand,'Finance'],['support',()=>I.life,'Support'],['activity',()=>I.clock,'Activity log']
+];
+const ADMIN_META={
+ overview:['Overview','Platform operations, oversight and quality control.'],
+ businesses:['Businesses','Review registrations, verification status and linked projects.'],
+ individuals:['Individuals','Manage talent profiles, skills and account status.'],
+ projects:['Projects','Administer the full project lifecycle from submission to completion.'],
+ matching:['Matching','Review recommended talent and approve shortlists.'],
+ verification:['Verification','Review Experience Passport evidence and record decisions.'],
+ finance:['Finance','Quotations, invoices, payments and outstanding balances.'],
+ support:['Support','Manage support tickets and response workflow.'],
+ activity:['Activity log','A record of administrative actions in this demo session.']
+};
+function goAdmin(m){adminModule=m;renderAdmin();
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view==='admin-'+m));
+ closeMenu();syncBottomNav();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderAdmin(){
+ const [t,s]=ADMIN_META[adminModule];
+ $('adminTitle').textContent=t;$('adminSub').textContent=s;
+ $('adminBody').innerHTML=({overview:mOverview,businesses:mBusinesses,individuals:mIndividuals,
+  projects:mProjects,matching:mMatching,verification:mVerification,finance:mFinance,
+  support:mSupport,activity:mActivity})[adminModule]();
+}
+
+function mOverview(){
+ const p=DB.projects,inv=DB.invoices.filter(i=>i.kind==='invoice');
+ const invoiced=inv.reduce((s,i)=>s+i.amount,0),paidT=inv.reduce((s,i)=>s+i.paid,0);
+ const pendingPrj=p.filter(x=>['Submitted','Under review'].includes(x.status)).length;
+ const pendingVer=DB.experiences.filter(e=>['Self-reported','Evidence submitted','Under review'].includes(e.status)).length;
+ const stat=(ic,cls,n,l,note)=>`<div class="card"><div class="stat-top"><span class="stat-icon ${cls}">${ic}</span></div>
+  <div class="stat-num">${n}</div><div class="stat-label">${l}</div><div class="stat-note">${note}</div></div>`;
+ const byStatus=['Submitted','Under review','Matching','In progress','Completed']
+  .map(s=>({l:s==='Under review'?'Review':s,v:p.filter(x=>x.status===s).length}));
+ const demand=['Administrative assistance','Marketing and social media','Research and data capturing',
+  'Finance administration','Project coordination','AI and digital support']
+  .map(s=>({l:s.split(' ')[0]+(s.includes('and')?'…':''),v:p.filter(x=>x.service===s).length}));
+ return `<div class="cards">
+  ${stat(I.building,'navy',DB.businesses.length,'Registered businesses','All illustrative records')}
+  ${stat(I.users,'',DB.individuals.length,'Registered individuals','All illustrative records')}
+  ${stat(I.folder,'',p.filter(x=>['In progress','Matching'].includes(x.status)).length,'Active projects','Across 4 businesses')}
+  ${stat(I.alert,'amber',pendingPrj+pendingVer,'Items awaiting action',`${pendingPrj} projects · ${pendingVer} verifications`)}
+ </div>
+ <div class="cards">
+  ${stat(I.rand,'navy',money(invoiced),'Total invoiced','Excludes quotations')}
+  ${stat(I.check,'',money(paidT),'Simulated payments','No real money moved')}
+  ${stat(I.card,'amber',money(invoiced-paidT),'Outstanding balance','Invoices only')}
+  ${stat(I.life,'navy',DB.tickets.filter(t=>t.status!=='Closed'&&t.status!=='Resolved').length,'Open tickets','Support queue')}
+ </div>
+ <div class="chart-grid">
+  <div class="chart-box"><h3>Registration trend</h3>
+   <p class="cap">Jul–Dec 2026. Illustrative: ${DB.registrations.reduce((s,r)=>s+r.biz,0)} businesses and ${DB.registrations.reduce((s,r)=>s+r.ind,0)} individuals over six months.</p>
+   ${lineChart(DB.registrations,['biz','ind'],['#0A2E52','#0E9B68'])}
+   <div class="legend"><span><i style="background:#0A2E52"></i>Businesses</span><span><i style="background:#0E9B68"></i>Individuals</span></div></div>
+  <div class="chart-box"><h3>Project activity</h3>
+   <p class="cap">Current pipeline by stage. ${p.length} projects total.</p>
+   ${barChart(byStatus,'#0E9B68')}</div>
+ </div>
+ <div class="chart-grid">
+  <div class="chart-box"><h3>Revenue overview</h3>
+   <p class="cap">Invoiced versus simulated payments. Quotations are excluded until accepted.</p>
+   ${barChart([{l:'Invoiced',v:Math.round(invoiced/100),c:'#0A2E52'},{l:'Paid',v:Math.round(paidT/100),c:'#0E9B68'},{l:'Outstanding',v:Math.round((invoiced-paidT)/100),c:'#f0ab3c'}],'#0E9B68')}
+   <p class="cap" style="margin:12px 0 0">Values shown in hundreds of rand. Invoiced ${money(invoiced)} · paid ${money(paidT)} · outstanding ${money(invoiced-paidT)}.</p></div>
+  <div class="chart-box"><h3>Service demand</h3>
+   <p class="cap">Projects submitted per service category.</p>
+   ${hbars(demand)}</div>
+ </div>
+ <div class="notice warn">All figures above are derived from illustrative demonstration records. They are not platform traction, revenue or customer data.</div>`;
+}
+
+function mBusinesses(){
+ const provs=[...new Set(DB.businesses.map(b=>b.province))];
+ return `<div class="filterbar">
+  <input id="fqB" placeholder="Search business name or contact…" oninput="renderList('B')">
+  <select id="fsB" onchange="renderList('B')"><option value="">All provinces</option>${provs.map(p=>`<option>${p}</option>`).join('')}</select>
+  <select id="ftB" onchange="renderList('B')"><option value="">All statuses</option><option>Verified</option><option>Pending review</option><option>More information required</option><option>Suspended</option></select>
+ </div><div class="card"><div id="listB"></div></div>${deferList('B')}`;
+}
+function mIndividuals(){
+ return `<div class="filterbar">
+  <input id="fqI" placeholder="Search name or skill…" oninput="renderList('I')">
+  <select id="fsI" onchange="renderList('I')"><option value="">All provinces</option>${[...new Set(DB.individuals.map(i=>i.province))].map(p=>`<option>${p}</option>`).join('')}</select>
+ </div><div class="card"><div id="listI"></div></div>${deferList('I')}`;
+}
+function mProjects(){
+ return `<div class="filterbar">
+  <input id="fqP" placeholder="Search project or business…" oninput="renderList('P')">
+  <select id="fsP" onchange="renderList('P')"><option value="">All statuses</option>
+   ${['Submitted','Under review','Approved','Matching','In progress','Completed','On hold','Rejected','Cancelled'].map(s=>`<option>${s}</option>`).join('')}</select>
+ </div><div class="card"><div id="listP"></div></div>${deferList('P')}`;
+}
+function mFinance(){
+ const inv=DB.invoices.filter(i=>i.kind==='invoice');
+ const invoiced=inv.reduce((s,i)=>s+i.amount,0),paidT=inv.reduce((s,i)=>s+i.paid,0);
+ return `<div class="cards">
+  <div class="card"><div class="stat-label">Total invoiced</div><div class="stat-num" style="margin-top:8px;font-size:22px">${money(invoiced)}</div></div>
+  <div class="card"><div class="stat-label">Received (simulated)</div><div class="stat-num" style="margin-top:8px;font-size:22px">${money(paidT)}</div></div>
+  <div class="card"><div class="stat-label">Outstanding</div><div class="stat-num" style="margin-top:8px;font-size:22px">${money(invoiced-paidT)}</div></div>
+  <div class="card"><div class="stat-label">Open quotations</div><div class="stat-num" style="margin-top:8px;font-size:22px">${DB.invoices.filter(i=>i.kind==='quotation').length}</div></div>
+ </div>
+ <div class="filterbar"><input id="fqF" placeholder="Search reference, business or description…" oninput="renderList('F')">
+  <select id="fsF" onchange="renderList('F')"><option value="">All records</option><option>invoice</option><option>quotation</option></select></div>
+ <div class="card"><div id="listF"></div></div>
+ <div class="notice warn">Payments are simulations. A secure backend and licensed payment provider must be integrated before any real transaction.</div>${deferList('F')}`;
+}
+function mSupport(){
+ return `<div class="filterbar"><input id="fqS" placeholder="Search tickets…" oninput="renderList('S')">
+  <select id="fsS" onchange="renderList('S')"><option value="">All statuses</option>
+  ${['Open','In progress','Awaiting customer','Resolved','Closed'].map(s=>`<option>${s}</option>`).join('')}</select></div>
+ <div class="card"><div id="listS"></div></div>${deferList('S')}`;
+}
+function mVerification(){
+ const q=DB.experiences.filter(e=>e.status!=='Verified'&&e.status!=='Rejected');
+ return `<div class="cards">
+  <div class="card"><div class="stat-label">Awaiting review</div><div class="stat-num" style="margin-top:8px">${q.length}</div></div>
+  <div class="card"><div class="stat-label">Verified</div><div class="stat-num" style="margin-top:8px">${DB.experiences.filter(e=>e.status==='Verified').length}</div></div>
+  <div class="card"><div class="stat-label">Total entries</div><div class="stat-num" style="margin-top:8px">${DB.experiences.length}</div></div>
+  <div class="card"><div class="stat-label">Individuals</div><div class="stat-num" style="margin-top:8px">${DB.individuals.length}</div></div></div>
+ <div class="card"><div class="panel-head"><h2>Verification queue</h2><span class="muted">Decisions require an explicit review action</span></div>
+ ${DB.experiences.map(e=>{const p=ind(e.indId);
+  return rec(`openExp('${e.id}')`,initials(p?p.name:'?'),e.title,
+   `${esc(p?p.name:'Unknown')} · ${esc(e.type)}`,badge(e.status));}).join('')}</div>
+ <div class="notice">Experience is never marked verified automatically. Each decision is recorded in the activity log.</div>`;
+}
+function mMatching(){
+ const open=DB.projects.filter(p=>['Matching','Under review','Submitted'].includes(p.status));
+ if(!open.length)return `<div class="card"><div class="empty"><b>No projects awaiting matching</b>Approve a submitted project to start matching.</div></div>`;
+ return open.map(p=>{
+  const cands=rankTalent(p);
+  return `<div class="card" style="margin-bottom:16px">
+   <div class="panel-head"><h2>${esc(p.title)}</h2>${badge(p.status)}</div>
+   <p class="muted" style="margin:12px 0 16px">${esc(biz(p.bizId).name)} · ${esc(p.service)} · Budget ${money(p.budget)} · ${esc(biz(p.bizId).province)}</p>
+   ${cands.map(c=>`<div class="match"><div class="match-top">
+     <div><strong style="color:var(--navy);font-size:14px">${esc(c.p.name)}</strong>
+     <p class="muted" style="margin:2px 0 0;font-size:12.5px">${esc(c.p.city)} · ${esc(c.p.workMode)}</p></div>
+     <span class="score">${c.score}% match</span></div>
+     <p class="match-why">${c.why.map(w=>`<b>✓</b> ${esc(w)}`).join('<br>')}</p>
+     <div class="act-row"><button class="btn sm" onclick="assign('${p.id}','${c.p.id}')">Approve for shortlist</button>
+     <button class="btn ghost sm" onclick="openInd('${c.p.id}')">View profile</button></div></div>`).join('')
+    ||'<div class="empty">No candidates with matching skills yet.</div>'}
+   <div class="notice">Scores are indicative only. A human administrator approves every shortlist.</div></div>`;
+ }).join('');
+}
+function mActivity(){
+ return `<div class="card"><div class="panel-head"><h2>Administrative activity</h2>
+  <button class="btn ghost sm" onclick="resetDB()">Reset demo data</button></div>
+  <div class="tl" style="margin-top:18px">${DB.activity.map(a=>
+   `<div class="tl-item"><strong>${esc(a.e)}</strong><span>${esc(a.who)}</span><em>${esc(a.t)}</em></div>`).join('')}</div></div>
+ <div class="notice">Recorded locally for demonstration. Production requires server-side, tamper-resistant audit logging.</div>`;
+}
+function deferList(k){setTimeout(()=>renderList(k),0);return ''}
+
+/* ---- list rendering + filters ---- */
+function renderList(k){
+ const q=($('fq'+k)?.value||'').toLowerCase(),f1=$('fs'+k)?.value||'',f2=$('ft'+k)?.value||'';
+ const el=$('list'+k);if(!el)return;let html='';
+ if(k==='B'){
+  html=DB.businesses.filter(b=>(b.name+b.contact+b.industry).toLowerCase().includes(q)
+   &&(!f1||b.province===f1)&&(!f2||b.status===f2))
+   .map(b=>rec(`openBiz('${b.id}')`,initials(b.name),b.name,
+    `${esc(b.industry)} · ${esc(b.city)}, ${esc(b.province)}`,badge(b.status))).join('');
+ }else if(k==='I'){
+  html=DB.individuals.filter(p=>(p.name+p.skills.join(' ')).toLowerCase().includes(q)&&(!f1||p.province===f1))
+   .map(p=>rec(`openInd('${p.id}')`,initials(p.name),p.name,
+    `${esc(p.skills.join(' · '))} · ${esc(p.city)}`,badge(p.status))).join('');
+ }else if(k==='P'){
+  html=DB.projects.filter(p=>(p.title+biz(p.bizId).name+p.service).toLowerCase().includes(q)&&(!f1||p.status===f1))
+   .map(p=>rec(`openPrj('${p.id}')`,'▣',p.title,
+    `${esc(biz(p.bizId).name)} · ${esc(p.service)} · Due ${dt(p.due)}`,
+    `<span class="rec-amt">${money(p.budget)}</span>${badge(p.status)}`)).join('');
+ }else if(k==='F'){
+  html=DB.invoices.filter(i=>(i.ref+i.desc+biz(i.bizId).name).toLowerCase().includes(q)&&(!f1||i.kind===f1))
+   .map(i=>rec(`openInv('${i.ref}')`,i.kind==='quotation'?'Q':'R',i.ref,
+    `${esc(biz(i.bizId).name)} · ${esc(i.desc)}`,
+    `<span class="rec-amt">${money(i.kind==='quotation'?i.amount:bal(i))}</span>${badge(invStatus(i))}`)).join('');
+ }else if(k==='S'){
+  html=DB.tickets.filter(t=>(t.id+t.subject+t.from).toLowerCase().includes(q)&&(!f1||t.status===f1))
+   .map(t=>rec(`openTkt('${t.id}')`,t.priority[0],t.subject,
+    `${esc(t.id)} · ${esc(t.from)} · ${esc(t.category)}`,badge(t.status))).join('');
+ }
+ el.innerHTML=html||`<div class="empty"><b>No matching records</b>Try a different search or filter.</div>`;
+}
+
+/* ---- detail views + actions ---- */
+function sel(id,opts,cur){return `<select id="${id}" style="border:1px solid #dce5ee;border-radius:10px;padding:9px 11px;font-size:13.5px">
+ ${opts.map(o=>`<option${o===cur?' selected':''}>${o}</option>`).join('')}</select>`}
+
+function openBiz(id){const b=DB.businesses.find(x=>x.id===id);
+ const prj=DB.projects.filter(p=>p.bizId===id),inv=DB.invoices.filter(i=>i.bizId===id);
+ openDetail(b.name,`${b.id} · registered ${dt(b.joined)}`,
+ `<dl class="kv"><dt>Industry</dt><dd>${esc(b.industry)}</dd><dt>Size</dt><dd>${esc(b.size)}</dd>
+  <dt>Location</dt><dd>${esc(b.city)}, ${esc(b.province)}</dd><dt>Contact</dt><dd>${esc(b.contact)}</dd>
+  <dt>Email</dt><dd>${esc(b.email)}</dd><dt>Status</dt><dd>${badge(b.status)}</dd>
+  <dt>Projects</dt><dd>${prj.length}</dd><dt>Invoices</dt><dd>${inv.filter(i=>i.kind==='invoice').length}</dd></dl>
+  ${b.notes.length?`<div class="notice">${b.notes.map(esc).join('<br>')}</div>`:''}
+  <div class="field"><label>Internal note</label><input id="bnote" placeholder="Visible to administrators only"></div>
+  <div class="act-row">${sel('bstat',['Pending review','Verified','More information required','Suspended'],b.status)}
+  <button class="btn" onclick="setBiz('${id}')">Save changes</button></div>`);
+}
+function setBiz(id){const b=DB.businesses.find(x=>x.id===id),s=$('bstat').value,n=$('bnote').value.trim();
+ if(s!==b.status){b.status=s;logActivity(`Business ${b.name} status set to ${s}`)}
+ if(n){b.notes.push(`${new Date().toISOString().slice(0,10)} — ${n}`);logActivity(`Internal note added to ${b.name}`)}
+ saveDB();closeModal('detailModal');renderAdmin();toast('Business record updated.');}
+
+function openInd(id){const p=ind(id),ex=DB.experiences.filter(e=>e.indId===id);
+ openDetail(p.name,`${p.id} · joined ${dt(p.joined)}`,
+ `<dl class="kv"><dt>Skills</dt><dd>${esc(p.skills.join(', '))}</dd>
+  <dt>Location</dt><dd>${esc(p.city)}, ${esc(p.province)}</dd><dt>Work mode</dt><dd>${esc(p.workMode)}</dd>
+  <dt>Status</dt><dd>${badge(p.status)}</dd>
+  <dt>Experience</dt><dd>${ex.length} entries · ${ex.filter(e=>e.status==='Verified').length} verified</dd>
+  <dt>Projects</dt><dd>${DB.projects.filter(x=>x.assigned===id).length}</dd></dl>
+  <h3 style="font-size:13px;color:var(--navy);margin-bottom:10px">Experience Passport</h3>
+  ${ex.map(e=>`<div class="rec" style="cursor:default"><span class="rec-main"><h3>${esc(e.title)}</h3>
+   <p>${esc(e.type)}</p></span><span class="rec-side">${badge(e.status)}</span></div>`).join('')||'<p class="muted">No entries recorded.</p>'}
+  <div class="act-row">${sel('istat',['Active','Pending review','Suspended'],p.status)}
+  <button class="btn" onclick="setInd('${id}')">Update status</button></div>`);
+}
+function setInd(id){const p=ind(id),s=$('istat').value;
+ if(s!==p.status){p.status=s;logActivity(`Individual ${p.name} status set to ${s}`);saveDB()}
+ closeModal('detailModal');renderAdmin();toast('Profile updated.');}
+
+function openPrj(id){const p=DB.projects.find(x=>x.id===id),b=biz(p.bizId),a=p.assigned?ind(p.assigned):null;
+ openDetail(p.title,`${p.id} · ${b.name}`,
+ `<dl class="kv"><dt>Service</dt><dd>${esc(p.service)}</dd><dt>Budget</dt><dd>${money(p.budget)}</dd>
+  <dt>Due</dt><dd>${dt(p.due)}</dd><dt>Status</dt><dd>${badge(p.status)}</dd>
+  <dt>Coordinator</dt><dd>${esc(p.coordinator||'Not assigned')}</dd>
+  <dt>Assigned talent</dt><dd>${a?esc(a.name):'Not matched'}</dd></dl>
+  ${p.description?`<p class="muted" style="margin-bottom:18px">${esc(p.description)}</p>`:''}
+  <h3 style="font-size:13px;color:var(--navy);margin-bottom:12px">Activity timeline</h3>
+  <div class="tl">${(p.timeline||[]).map(t=>`<div class="tl-item"><strong>${esc(t.e)}</strong><em>${dt(t.t)}</em></div>`).join('')}</div>
+  ${role==='admin'?`<div class="act-row">
+   ${sel('pstat',['Submitted','Under review','Approved','Matching','In progress','Completed','On hold','Rejected','Cancelled'],p.status)}
+   <button class="btn" onclick="setPrj('${id}')">Update status</button>
+   ${p.status==='Matching'||p.status==='Approved'?`<button class="btn ghost" onclick="closeModal('detailModal');goAdmin('matching')">Go to matching</button>`:''}
+  </div>`:'<div class="notice">Taskbridge reviews and updates project status. You will be notified of any change.</div>'}`);
+}
+function setPrj(id){const p=DB.projects.find(x=>x.id===id),s=$('pstat').value;
+ if(s!==p.status){p.status=s;
+  (p.timeline=p.timeline||[]).push({t:new Date().toISOString().slice(0,10),e:`Status changed to ${s} by administrator`});
+  logActivity(`Project ${p.id} status set to ${s}`);saveDB()}
+ closeModal('detailModal');refreshAll();toast(`Project moved to ${s}. The business workspace now shows this.`);}
+
+function rankTalent(p){
+ const map={'Administrative assistance':['Administration','Customer service','Data capturing'],
+  'Marketing and social media':['Marketing','Canva','Social media'],
+  'Research and data capturing':['Research','Spreadsheets','Survey support'],
+  'Finance administration':['Bookkeeping','Invoicing','Administration'],
+  'Project coordination':['Project coordination','Scheduling'],
+  'AI and digital support':['Canva','Spreadsheets']};
+ const want=map[p.service]||[],prov=biz(p.bizId).province;
+ return DB.individuals.filter(i=>i.status==='Active').map(i=>{
+  const hit=i.skills.filter(s=>want.includes(s)),why=[];let score=0;
+  if(hit.length){score+=hit.length*22;why.push(`Skills match: ${hit.join(', ')}`)}
+  if(i.province===prov){score+=18;why.push(`Based in ${i.province}, same province as the business`)}
+  else if(i.workMode==='Remote'){score+=10;why.push('Available for remote work across provinces')}
+  const v=DB.experiences.filter(e=>e.indId===i.id&&e.status==='Verified').length;
+  if(v){score+=v*12;why.push(`${v} verified Experience Passport ${v===1?'entry':'entries'}`)}
+  return {p:i,score:Math.min(96,score),why};
+ }).filter(c=>c.score>20).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+function assign(pid,iid){const p=DB.projects.find(x=>x.id===pid),i=ind(iid);
+ p.assigned=iid;p.status='In progress';p.coordinator=p.coordinator||'A. Naidoo';
+ (p.timeline=p.timeline||[]).push({t:new Date().toISOString().slice(0,10),e:`${i.name} approved for shortlist and confirmed`});
+ logActivity(`${i.name} matched to project ${p.id}`);saveDB();refreshAll();
+ toast(`${i.name} assigned to ${p.title}. Project moved to In progress.`);}
+
+function openExp(id){const e=DB.experiences.find(x=>x.id===id),p=ind(e.indId);
+ openDetail(e.title,`${p.name} · ${e.type}`,
+ `<dl class="kv"><dt>Skills</dt><dd>${esc(e.skills)}</dd><dt>Evidence</dt><dd>${esc(e.evidence||'None submitted')}</dd>
+  <dt>Current status</dt><dd>${badge(e.status)}</dd></dl>
+  <p class="muted" style="margin-bottom:18px">${esc(e.description)}</p>
+  <div class="field"><label>Reviewer note</label><input id="enote" placeholder="Reason for the decision"></div>
+  <div class="act-row">${sel('estat',['Self-reported','Evidence submitted','Under review','Verified','Additional evidence required','Rejected'],e.status)}
+  <button class="btn" onclick="setExp('${id}')">Record decision</button></div>
+  <div class="notice">Verification is a deliberate administrative action. Nothing is marked verified automatically.</div>`);
+}
+function setExp(id){const e=DB.experiences.find(x=>x.id===id),s=$('estat').value,n=$('enote').value.trim();
+ if(s!==e.status){e.status=s;logActivity(`Experience ${e.id} (${ind(e.indId).name}) set to ${s}${n?' — '+n:''}`);saveDB()}
+ closeModal('detailModal');refreshAll();toast(`Verification recorded: ${s}.`);}
+
+function openInv(ref){const i=DB.invoices.find(x=>x.ref===ref),pays=DB.payments.filter(p=>p.ref===ref);
+ openDetail(i.ref,`${biz(i.bizId).name} · issued ${dt(i.issued)}`,
+ `<dl class="kv"><dt>Type</dt><dd>${i.kind==='quotation'?'Quotation':'Invoice'}</dd>
+  <dt>Description</dt><dd>${esc(i.desc)}</dd><dt>Original amount</dt><dd>${money(i.amount)}</dd>
+  <dt>Received</dt><dd>${money(i.paid)}</dd><dt>Balance</dt><dd><strong>${money(bal(i))}</strong></dd>
+  <dt>Status</dt><dd>${badge(invStatus(i))}</dd><dt>Project</dt><dd>${esc(i.projectId||'—')}</dd></dl>
+  <h3 style="font-size:13px;color:var(--navy);margin-bottom:12px">Payment history</h3>
+  <div class="tl">${pays.map(p=>`<div class="tl-item"><strong>${money(p.amount)}</strong><span>${esc(p.method)}</span><em>${dt(p.date)}</em></div>`).join('')
+   ||'<div class="tl-item"><strong>No payments recorded</strong></div>'}</div>
+  ${i.kind==='quotation'&&role==='admin'?`<div class="act-row"><button class="btn" onclick="acceptQuote('${ref}')">Convert to invoice</button></div>`:''}`);
+}
+function acceptQuote(ref){const i=DB.invoices.find(x=>x.ref===ref);
+ i.kind='invoice';i.ref=ref.replace('QUO','INV');
+ logActivity(`Quotation ${ref} accepted and converted to invoice ${i.ref}`);saveDB();
+ closeModal('detailModal');refreshAll();toast('Quotation converted. It now counts toward outstanding balances.');}
+
+function openTkt(id){const t=DB.tickets.find(x=>x.id===id);
+ openDetail(t.subject,`${t.id} · ${t.from}`,
+ `<dl class="kv"><dt>Category</dt><dd>${esc(t.category)}</dd><dt>Priority</dt><dd>${esc(t.priority)}</dd>
+  <dt>Assigned to</dt><dd>${esc(t.assignee)}</dd><dt>Created</dt><dd>${dt(t.created)}</dd>
+  <dt>Status</dt><dd>${badge(t.status)}</dd></dl>
+  <h3 style="font-size:13px;color:var(--navy);margin-bottom:12px">Message history</h3>
+  <div class="tl">${t.thread.map(m=>`<div class="tl-item"><strong>${esc(m.who)}</strong><span>${esc(m.m)}</span><em>${dt(m.t)}</em></div>`).join('')}</div>
+  <div class="field"><label>Reply</label><textarea id="treply" placeholder="Type a response…"></textarea></div>
+  <div class="act-row">${sel('tstat',['Open','In progress','Awaiting customer','Resolved','Closed'],t.status)}
+  <button class="btn" onclick="setTkt('${id}')">Save</button></div>`);
+}
+function setTkt(id){const t=DB.tickets.find(x=>x.id===id),s=$('tstat').value,r=$('treply').value.trim();
+ if(r){t.thread.push({who:'A. Naidoo',t:new Date().toISOString().slice(0,10),m:r});t.assignee='A. Naidoo'}
+ if(s!==t.status){t.status=s}
+ logActivity(`Ticket ${t.id} updated — ${s}${r?' with reply':''}`);saveDB();
+ closeModal('detailModal');renderAdmin();toast('Ticket updated.');}
+
+/* ========== NAVIGATION ========== */
 function renderNav(){
- const items=role==='business'
-  ?[['overview',I.home,'Overview'],['business-profile',I.building,'Business profile'],['projects',I.folder,'Projects'],['payments',I.card,'Payments & billing'],['talent',I.users,'Find talent']]
-  :[['overview',I.home,'Overview'],['passport',I.badge,'Experience Passport'],['talent',I.search,'Find opportunities'],['projects',I.folder,'My projects'],['profile',I.user,'My profile']];
+ const items=role==='admin'?ADMIN_NAV.map(([id,ic,l])=>['admin-'+id,ic(),l])
+  :role==='business'
+   ?[['overview',I.home,'Overview'],['business-profile',I.building,'Business profile'],['projects',I.folder,'Projects'],['payments',I.card,'Payments & billing'],['talent',I.users,'Find talent']]
+   :[['overview',I.home,'Overview'],['passport',I.badge,'Experience Passport'],['talent',I.search,'Find opportunities'],['projects',I.folder,'My projects'],['profile',I.user,'My profile']];
  $('navItems').innerHTML=items.map(([id,ico,label])=>
   `<button class="nav" data-view="${id}" onclick="showView('${id}')">${ico}${label}</button>`).join('');
 }
 function showView(v){
+ if(v.startsWith('admin-')){goAdmin(v.slice(6));$$view('admin');syncBottomNav();return}
  if(role==='talent'&&v==='payments'){toast('Payments and billing are available in the business workspace only.');return}
  if(role==='business'&&(v==='profile'||v==='passport')){toast('This section is available in the individual workspace.');return}
- document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
- $('view-'+v).classList.add('active');
+ $$view(v);
  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
- closeMenu();window.scrollTo({top:0,behavior:'smooth'});
  if(v==='projects')renderProjects();
  if(v==='payments')renderInvoices();
  if(v==='passport')renderExperiences();
+ if(v==='business-profile')showStep(curStep);
+ syncBottomNav();
+}
+function $$view(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ $('view-'+v).classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});
 }
 function toggleMenu(){$('sidebar').classList.toggle('open');$('scrim').classList.toggle('open')}
 function closeMenu(){$('sidebar').classList.remove('open');$('scrim').classList.remove('open')}
 
-function setRole(r){
- role=r;
- $('roleBusiness').classList.toggle('active',r==='business');
- $('roleTalent').classList.toggle('active',r==='talent');
- $('mRoleBusiness').classList.toggle('active',r==='business');
- $('mRoleTalent').classList.toggle('active',r==='talent');
- const biz=r==='business';
- $('sideLabel').textContent=biz?'BUSINESS WORKSPACE':'INDIVIDUAL WORKSPACE';
- $('welcomeTitle').textContent=biz?'Welcome back, Business Partner':'Welcome back, Thandi';
- $('welcomeSub').textContent=biz?'Manage projects, access support and keep track of payments.':'Discover opportunities, record your experience and grow your skills.';
- $('primaryAction').textContent=biz?'+ Submit a project':'+ Add experience';
- $('heroTitle').textContent=biz?'Your next project starts here.':'Your experience is your starting point.';
- $('heroText').textContent=biz?'Tell us what your business needs. We help define the work, match the right people and coordinate delivery.':'Capture what you have done — including informal work, volunteering and personal projects — and turn it into verified proof.';
- $('heroButton').textContent=biz?'Submit a project →':'Add experience →';
- $('statProjects').textContent=biz?projects.filter(p=>p.status==='In progress').length:projects.length;
- $('statDueLabel').textContent=biz?'Outstanding payments':'Experience entries';
- $('statDue').textContent=biz?money(invoiceData.filter(i=>i.status!=='Paid').reduce((s,i)=>s+i.amount,0)):experiences.length+3;
- $('statMatchesLabel').textContent=biz?'Potential talent matches':'Suggested opportunities';
- $('statMatches').textContent=biz?'4':'3';
- $('statDone').textContent=biz?'3':'1';
- $('mainPanelTitle').textContent=biz?'Recent projects':'Suggested opportunities';
- $('projectsSub').textContent=biz?'Submit a business requirement and manage delivery in one place.':'Explore opportunities that may match your skills and experience.';
- $('newProjectBtn').textContent=biz?'+ Submit a project':'+ Find opportunities';
- $('talentEyebrow').textContent=biz?'TALENT & EXPERIENCE':'OPPORTUNITIES';
- $('talentTitle').textContent=biz?'Find talent':'Find opportunities';
- $('talentSub').textContent=biz?'Shortlists are built from verified experience and reviewed by a person before they reach you.':'Explore projects that may match your skills, interests and experience.';
- renderNav();loadBusinessProfile();renderProjects();renderInvoices();renderRecent();renderTalentContent();renderExperiences();
- showView('overview');
+const MY_BIZ='BZ-002',MY_IND='IN-001';
+function myProjects(){return DB.projects.filter(p=>p.bizId===MY_BIZ)}
+function myInvoices(){return DB.invoices.filter(i=>i.bizId===MY_BIZ)}
+function myExp(){return DB.experiences.filter(e=>e.indId===MY_IND)}
+
+function setStats(){
+ if(role==='admin')return;
+ const biz_=role==='business';
+ $('statProjects').textContent=biz_?myProjects().filter(p=>['In progress','Matching'].includes(p.status)).length:myProjects().length;
+ $('statDueLabel').textContent=biz_?'Outstanding payments':'Experience entries';
+ $('statDue').textContent=biz_?money(myInvoices().filter(i=>i.kind==='invoice').reduce((s,i)=>s+bal(i),0)):myExp().length;
+ $('statMatchesLabel').textContent=biz_?'Potential talent matches':'Suggested opportunities';
+ $('statMatches').textContent=biz_?'4':'3';
+ $('statDone').textContent=biz_?myProjects().filter(p=>p.status==='Completed').length
+  :myExp().filter(e=>e.status==='Verified').length;
 }
 
-/* ---------- rendering ---------- */
+function setRole(r){
+ role=r;adminModule='overview';
+ ['Business','Talent','Admin'].forEach(k=>{const b=$('role'+k);if(b)b.classList.remove('active')});
+ $({business:'roleBusiness',talent:'roleTalent',admin:'roleAdmin'}[r])?.classList.add('active');
+ $('mRoleBusiness')?.classList.toggle('active',r==='business');
+ $('mRoleTalent')?.classList.toggle('active',r==='talent');
+ $('mRoleAdmin')?.classList.toggle('active',r==='admin');
+ $('sidebar').classList.toggle('admin',r==='admin');
+ $('sideLabel').textContent={business:'BUSINESS WORKSPACE',talent:'INDIVIDUAL WORKSPACE',admin:'ADMIN COMMAND CENTRE'}[r];
+ renderNav();
+ buildSteps();
+ if(r==='admin'){
+  renderAdmin();$$view('admin');
+ }else{
+  const b=r==='business';
+  $('welcomeTitle').textContent=b?'Welcome back, Khanya Hardware':'Welcome back, Thandi';
+  $('welcomeSub').textContent=b?'Manage projects, access support and keep track of payments.':'Discover opportunities, record your experience and grow your skills.';
+  $('primaryAction').textContent=b?'+ Submit a project':'+ Add experience';
+  $('heroTitle').textContent=b?'Your next project starts here.':'Your experience is your starting point.';
+  $('heroText').textContent=b?'Tell us what your business needs. We help define the work, match the right people and coordinate delivery.':'Capture what you have done — including informal work, volunteering and personal projects — and turn it into verified proof.';
+  $('heroButton').textContent=b?'Submit a project →':'Add experience →';
+  $('mainPanelTitle').textContent=b?'Recent projects':'Suggested opportunities';
+  $('projectsSub').textContent=b?'Submit a business requirement and manage delivery in one place.':'Explore opportunities that may match your skills and experience.';
+  $('newProjectBtn').textContent=b?'+ Submit a project':'+ Find opportunities';
+  $('talentEyebrow').textContent=b?'TALENT & EXPERIENCE':'OPPORTUNITIES';
+  $('talentTitle').textContent=b?'Find talent':'Find opportunities';
+  $('talentSub').textContent=b?'Shortlists are built from verified experience and reviewed by a person before they reach you.':'Explore projects that may match your skills, interests and experience.';
+  loadBusinessProfile();refreshAll();$$view('overview');
+ }
+ renderBottomNav();closeSheet();
+ document.querySelector('.nav')?.classList.add('active');
+}
+
+/* ========== WORKSPACE RENDERING ========== */
 function renderRecent(){
- const el=$('recentProjects');
+ const el=$('recentProjects');if(!el||role==='admin')return;
  if(role==='business'){
-  el.innerHTML=projects.slice(0,4).map(p=>
-   `<div class="row"><div><h3>${esc(p.title)}</h3><p>${esc(p.service)} · Due ${esc(p.due||'To be confirmed')}</p></div>
-    <span class="status ${p.status==='Awaiting approval'?'pending':p.status==='Submitted for review'?'review':''}">${esc(p.status)}</span></div>`
+  el.innerHTML=myProjects().slice(0,4).map(p=>
+   `<div class="row"><div><h3>${esc(p.title)}</h3><p>${esc(p.service)} · Due ${dt(p.due)}</p>
+    ${p.assigned?`<p>Assigned to ${esc(ind(p.assigned).name)}</p>`:''}</div>${badge(p.status)}</div>`
   ).join('')||'<div class="empty"><b>No projects yet</b>Submit your first brief to get started.</div>';
  }else{
-  el.innerHTML=`<div class="row"><div><h3>Social media support</h3><p>Marketing · Content planning · 10 hours</p></div><span class="status">Strong match</span></div>
-   <div class="row"><div><h3>Customer database update</h3><p>Administration · Data capturing · 12 hours</p></div><span class="status review">Good match</span></div>
-   <div class="row"><div><h3>Community research assistant</h3><p>Research · Communication · 8 hours</p></div><span class="status neutral">Worth exploring</span></div>`;
+  el.innerHTML=`<div class="row"><div><h3>Social media support</h3><p>Marketing · Content planning · 10 hours</p></div>${badge('Approved')}</div>
+   <div class="row"><div><h3>Customer database update</h3><p>Administration · Data capturing · 12 hours</p></div>${badge('In progress')}</div>`;
  }
 }
 function renderProjects(){
- $('projectCount').textContent=projects.length+' records';
- $('projectRows').innerHTML=projects.map(p=>
-  `<tr><td><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.id)}</span></td>
-   <td>${esc(p.service)}</td>
-   <td><span class="status ${p.status==='Awaiting approval'?'pending':p.status==='Submitted for review'?'review':''}">${esc(p.status)}</span></td>
-   <td>${esc(p.due||'To be confirmed')}</td>
-   <td><button class="btn ghost sm" onclick="toast('Project details view will be added in the next build.')">View</button></td></tr>`
- ).join('')||'<tr><td colspan="5" class="empty"><b>No projects submitted yet</b>Your project register will appear here.</td></tr>';
- renderRecent();
+ if(role==='admin')return;
+ const list=myProjects();
+ $('projectCount').textContent=list.length+' records';
+ $('projectRows').innerHTML=list.map(p=>
+  `<tr><td data-label="Project"><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.id)}</span></td>
+   <td data-label="Service">${esc(p.service)}</td>
+   <td data-label="Status">${badge(p.status)}</td>
+   <td data-label="Due">${dt(p.due)}</td>
+   <td data-label=""><button class="btn ghost sm" onclick="openPrj('${p.id}')">View details</button></td></tr>`
+ ).join('')||'<tr><td colspan="5" class="empty"><b>No projects submitted yet</b></td></tr>';
+ renderRecent();setStats();
 }
 function renderInvoices(){
- const due=invoiceData.filter(i=>i.status!=='Paid').reduce((s,i)=>s+i.amount,0);
- $('outstanding').textContent=money(due);
- $('paidTotal').textContent=money(paid.reduce((s,p)=>s+p.amount,0));
- $('invoiceCount').textContent=invoiceData.length;
- $('invoiceRows').innerHTML=invoiceData.map(i=>
-  `<tr><td><strong>${esc(i.ref)}</strong></td><td>${esc(i.desc)}</td><td><strong>${money(i.amount)}</strong></td>
-   <td><span class="status ${i.status==='Paid'?'':'pending'}">${esc(i.status)}</span></td>
-   <td>${i.status==='Paid'?'<span class="muted">Receipt recorded</span>':`<button class="btn sm" onclick="payInvoice('${i.ref}')">Pay invoice</button>`}</td></tr>`
+ if(role==='admin')return;
+ const list=myInvoices(),real=list.filter(i=>i.kind==='invoice');
+ $('outstanding').textContent=money(real.reduce((s,i)=>s+bal(i),0));
+ $('paidTotal').textContent=money(real.reduce((s,i)=>s+i.paid,0));
+ $('invoiceCount').textContent=list.length;
+ $('invoiceRows').innerHTML=list.map(i=>
+  `<tr><td data-label="Reference"><strong>${esc(i.ref)}</strong></td>
+   <td data-label="Description">${esc(i.desc)}</td>
+   <td data-label="Amount"><strong>${money(i.kind==='quotation'?i.amount:bal(i))}</strong>${
+     i.paid>0&&bal(i)>0?` <span class="muted">of ${money(i.amount)}</span>`:''}</td>
+   <td data-label="Status">${badge(invStatus(i))}</td>
+   <td data-label="">${i.kind==='quotation'?'<span class="muted">Awaiting acceptance</span>'
+    :bal(i)<=0?'<span class="muted">Receipt recorded</span>'
+    :`<button class="btn sm" onclick="payInvoice('${i.ref}')">Pay invoice</button>`}</td></tr>`
  ).join('');
+ setStats();
 }
 function renderExperiences(){
  const el=$('experienceRows');if(!el)return;
- el.innerHTML=experiences.map(e=>
+ el.innerHTML=myExp().map(e=>
   `<div class="row"><div><h3>${esc(e.title)}</h3><p>${esc(e.type)}${e.skills?' · '+esc(e.skills):''}</p>
    <p>${esc((e.description||'').slice(0,110))}${(e.description||'').length>110?'…':''}</p></div>
-   <span class="status pending">Self-reported</span></div>`).join('');
+   ${badge(e.status)}</div>`).join('')||'<div class="empty"><b>No entries yet</b>Add your first experience.</div>';
+ setStats();
 }
 function renderTalentContent(){
- const el=$('talentContent');if(!el)return;
+ const el=$('talentContent');if(!el||role==='admin')return;
  if(role==='business'){
   el.innerHTML=`<div class="panel-head"><h2>Illustrative talent profiles</h2><span class="status">Human-reviewed matching</span></div>
-   <div class="row"><div><h3>Thandi M. · Administration &amp; customer service</h3><p>Family business support · customer enquiries · stock records · community volunteering</p></div><span class="status pending">Informal experience</span></div>
-   <div class="row"><div><h3>Ayanda K. · Marketing &amp; digital content</h3><p>Freelance content creation · Canva · social media coordination</p></div><span class="status review">Evidence-backed</span></div>
-   <div class="row"><div><h3>Sipho N. · Research &amp; data</h3><p>Academic research · spreadsheet work · survey support</p></div><span class="status">Formal experience</span></div>
+   ${DB.individuals.slice(0,3).map(p=>{const v=DB.experiences.filter(e=>e.indId===p.id&&e.status==='Verified').length;
+    return `<div class="row"><div><h3>${esc(p.name)} · ${esc(p.skills[0])}</h3>
+     <p>${esc(p.skills.join(' · '))} · ${esc(p.city)}</p></div>
+     ${badge(v?'Verified':'Pending review')}</div>`}).join('')}
    <div class="notice">Fictional demonstration profiles only. Real profiles and matching require registered users and verification.</div>`;
  }else{
-  const op=(t,d)=>`<div class="row"><div><h3>${t}</h3><p>${d}</p></div><button class="btn ghost sm" onclick="toast('This sample opportunity is not accepting real applications yet.')">View</button></div>`;
+  const op=(t,d,s)=>`<div class="row"><div><h3>${t}</h3><p>${d}</p></div>
+   <button class="btn ghost sm" onclick="toast('${s}')">View</button></div>`;
   el.innerHTML=`<div class="panel-head"><h2>Suggested opportunities</h2><span class="status">Illustrative listings</span></div>`
-   +op('Social media support assistant','Marketing · Canva · Content planning · Project-based')
-   +op('Customer database update','Administration · Data capturing · Attention to detail')
-   +op('Community research assistant','Research · Communication · Survey support')
-   +`<div class="notice">These are fictional demonstration opportunities. Applications will be enabled after the platform's account and project workflows are connected.</div>`;
+   +op('Social media support assistant','Marketing · Canva · Content planning','Applications open once account workflows are connected.')
+   +op('Delivery route data capture','Research · Data capturing · Gauteng','Applications open once account workflows are connected.')
+   +op('Monthly bookkeeping support','Finance administration · Limpopo','Applications open once account workflows are connected.')
+   +`<div class="notice">These are fictional demonstration opportunities.</div>`;
  }
 }
 function loadBusinessProfile(){
  const data=JSON.parse(localStorage.getItem('tb_business_profile')||'{}');
  const form=$('businessProfileForm');if(!form)return;
  Object.entries(data).forEach(([key,value])=>{
-  form.querySelectorAll(`[name="${key}"]`).forEach(el=>{
+  form.querySelectorAll('[name="'+key+'"]').forEach(el=>{
    if(el.type==='checkbox')el.checked=Array.isArray(value)&&value.includes(el.value);
-   else el.value=value??'';
-  });
+   else el.value=value??'';});
  });
 }
 
-/* ---------- actions ---------- */
+/* ========== ACTIONS ========== */
 function primaryAction(){role==='business'?openProjectModal():openModal('experienceModal')}
 function openProjectModal(){role==='business'?openModal('projectModal'):showView('talent')}
 function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
-function payInvoice(ref){
- const inv=invoiceData.find(i=>i.ref===ref);if(!inv)return;
- document.querySelector('#paymentForm [name=ref]').value=ref;
- document.querySelector('#paymentForm [name=amount]').value=inv.amount;
+function payableInvoices(){return myInvoices().filter(x=>x.kind==='invoice'&&bal(x)>0)}
+function fillPaymentRefs(){
+ const s=document.querySelector('#paymentForm [name=ref]');if(!s)return s;
+ s.innerHTML=payableInvoices().map(x=>`<option>${x.ref}</option>`).join('');
+ return s;
+}
+function payInvoice(ref){const i=DB.invoices.find(x=>x.ref===ref);if(!i)return;
+ const s=fillPaymentRefs();if(s)s.value=ref;
+ document.querySelector('#paymentForm [name=amount]').value=bal(i);openModal('paymentModal');}
+function openPaymentModal(){
+ const s=fillPaymentRefs();
+ if(!s||!s.options.length){toast('No invoice currently has an outstanding balance.');return}
+ const i=DB.invoices.find(x=>x.ref===s.value);
+ document.querySelector('#paymentForm [name=amount]').value=i?bal(i):'';
  openModal('paymentModal');
 }
 let toastTimer;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
 document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)b.classList.remove('open')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));closeMenu()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+ document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));closeMenu();closeSheet()}});
 
-/* ---------- forms ---------- */
+/* ========== MOBILE LAYER ========== */
+const BOTTOM={
+ business:{main:[['overview',()=>I.home,'Home'],['projects',()=>I.folder,'Projects'],
+   ['talent',()=>I.users,'Talent'],['payments',()=>I.card,'Payments']],
+  more:[['business-profile',()=>I.building,'Business profile'],['__support',()=>I.life,'Get support'],
+   ['__reset',()=>I.clock,'Reset demo data']]},
+ talent:{main:[['overview',()=>I.home,'Home'],['talent',()=>I.search,'Find work'],
+   ['passport',()=>I.badge,'Passport'],['projects',()=>I.folder,'Projects']],
+  more:[['profile',()=>I.user,'My profile'],['__support',()=>I.life,'Get support'],
+   ['__reset',()=>I.clock,'Reset demo data']]},
+ admin:{main:[['admin-overview',()=>I.home,'Overview'],['admin-projects',()=>I.folder,'Projects'],
+   ['admin-verification',()=>I.shield,'Verify'],['admin-businesses',()=>I.building,'Accounts']],
+  more:[['admin-individuals',()=>I.users,'Individuals'],['admin-matching',()=>I.link,'Matching'],
+   ['admin-finance',()=>I.rand,'Finance'],['admin-support',()=>I.life,'Support tickets'],
+   ['admin-activity',()=>I.clock,'Activity log'],['__reset',()=>I.chart,'Reset demo data']]}
+};
+function renderBottomNav(){
+ const cfg=BOTTOM[role];
+ $('bnItems').innerHTML=cfg.main.map(([v,ic,l])=>
+  `<li style="flex:1"><button class="bn" data-bn="${v}" onclick="navTo('${v}')"
+   aria-label="${l}">${ic()}<span>${l}</span></button></li>`).join('')
+  +`<li style="flex:1"><button class="bn" onclick="openMore()" aria-label="More options">${I.dots}<span>More</span></button></li>`;
+ document.body.classList.toggle('admin-mode',role==='admin');
+ syncBottomNav();
+}
+function syncBottomNav(){
+ const cur=role==='admin'?'admin-'+adminModule
+  :(document.querySelector('.view.active')?.id||'view-overview').slice(5);
+ document.querySelectorAll('.bn[data-bn]').forEach(b=>b.classList.toggle('active',b.dataset.bn===cur));
+}
+function navTo(v){closeSheet();showView(v)}
+function openMore(){
+ const items=BOTTOM[role].more;
+ $('sheetTitle').textContent='More';
+ $('sheetBody').innerHTML=items.map(([v,ic,l])=>
+  `<button class="sheet-item" onclick="moreAction('${v}')">${ic()}${l}</button>`).join('')
+  +`<p class="muted" style="padding:14px 4px 0;font-size:11.5px">Demo workspace · all records illustrative</p>`;
+ openSheet();
+}
+function moreAction(v){
+ closeSheet();
+ if(v==='__support')return openModal('helpModal');
+ if(v==='__reset')return resetDB();
+ showView(v);
+}
+function openSheet(){$('sheet').classList.add('open');$('sheetBack').classList.add('open');
+ document.body.style.overflow='hidden'}
+function closeSheet(){const s=$('sheet');if(!s)return;
+ s.classList.remove('open');$('sheetBack').classList.remove('open');document.body.style.overflow=''}
+
+/* swipe-to-dismiss (alternatives: tap the backdrop, or press Escape) */
+(function(){const sh=$('sheet');if(!sh)return;let y0=null,dy=0;
+ sh.addEventListener('touchstart',e=>{if(sh.scrollTop>0)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;
+  if(dy>0){sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`}},{passive:true});
+ sh.addEventListener('touchend',()=>{if(y0===null)return;sh.style.transition='';sh.style.transform='';
+  if(dy>90)closeSheet();y0=null});
+})();
+
+/* keep the nav out of the way when the keyboard opens */
+document.addEventListener('focusin',e=>{
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))$('bottomnav').classList.add('hidden')});
+document.addEventListener('focusout',()=>setTimeout(()=>$('bottomnav').classList.remove('hidden'),120));
+
+/* ========== MULTISTEP BUSINESS REGISTRATION ========== */
+const STEP_NAMES=['Business information','Primary contact','Location','Services','Billing','Review'];
+let curStep=0,stepsBuilt=false;
+function buildSteps(){
+ const form=$('businessProfileForm');if(!form||stepsBuilt)return;
+ const kids=[...form.children],groups=[];let g=null;
+ kids.forEach(el=>{
+  if(el.classList.contains('form-section')){g={head:el,body:[]};groups.push(g)}
+  else if(g&&!(el.tagName==='BUTTON')&&!el.classList.contains('notice'))g.body.push(el);
+ });
+ if(groups.length<5)return;
+ const tail=kids.filter(el=>el.tagName==='BUTTON'||el.classList.contains('notice'));
+ form.innerHTML='';
+ const bar=document.createElement('div');
+ bar.innerHTML=`<div class="step-meta"><b id="stepName"></b><span id="stepCount"></span></div>
+  <div class="stepper" id="stepper"></div>`;
+ form.appendChild(bar);
+ groups.forEach((grp,i)=>{
+  const d=document.createElement('div');d.className='step';d.dataset.step=i;
+  grp.body.forEach(el=>d.appendChild(el));
+  form.appendChild(d);
+ });
+ const review=document.createElement('div');
+ review.className='step';review.dataset.step=groups.length;
+ review.innerHTML=`<div class="review-list" id="reviewList"></div>`;
+ tail.forEach(el=>review.appendChild(el));
+ form.appendChild(review);
+ const nav=document.createElement('div');nav.className='step-nav';
+ nav.innerHTML=`<button type="button" class="btn ghost" id="stepBack" onclick="stepMove(-1)">Back</button>
+  <button type="button" class="btn" id="stepNext" onclick="stepMove(1)">Continue</button>`;
+ form.appendChild(nav);
+ $('stepper').innerHTML=STEP_NAMES.map(()=>`<span class="sdot"></span>`).join('');
+ stepsBuilt=true;showStep(0);
+}
+function showStep(n){
+ if(!stepsBuilt)return;
+ const total=STEP_NAMES.length;curStep=Math.max(0,Math.min(n,total-1));
+ document.querySelectorAll('#businessProfileForm .step').forEach(s=>
+  s.classList.toggle('on',Number(s.dataset.step)===curStep));
+ $('stepName').textContent=STEP_NAMES[curStep];
+ $('stepCount').textContent=`Step ${curStep+1} of ${total}`;
+ document.querySelectorAll('#stepper .sdot').forEach((d,i)=>{
+  d.classList.toggle('done',i<curStep);d.classList.toggle('now',i===curStep)});
+ $('stepBack').style.visibility=curStep===0?'hidden':'visible';
+ $('stepNext').style.display=curStep===total-1?'none':'';
+ if(curStep===total-1)buildReview();
+ /* only scroll when the profile page is the one on screen */
+ if($('view-business-profile')?.classList.contains('active'))
+  $('businessProfileForm').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function stepMove(d){
+ if(d>0){
+  const cur=document.querySelector(`#businessProfileForm .step[data-step="${curStep}"]`);
+  const bad=[...cur.querySelectorAll('[required]')].find(f=>!f.value.trim());
+  if(bad){bad.focus();bad.style.borderColor='#d9534f';
+   setTimeout(()=>bad.style.borderColor='',1800);
+   toast('Please complete the required fields before continuing.');return}
+ }
+ showStep(curStep+d);
+}
+function buildReview(){
+ const form=$('businessProfileForm'),out=[];
+ const label=el=>el.closest('.field')?.querySelector('label')?.textContent.replace(' *','')||el.name;
+ form.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(el.type==='checkbox'){if(el.checked)out.push(['Service needed',el.value])}
+  else if(el.value.trim())out.push([label(el),el.value]);
+ });
+ $('reviewList').innerHTML=out.length
+  ? out.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')
+  : `<p class="muted">Nothing captured yet. Use Back to complete the earlier steps.</p>`;
+}
+
+/* ========== FORMS ========== */
 $('businessProfileForm').addEventListener('submit',e=>{
  e.preventDefault();const fd=new FormData(e.target),data={};
  for(const [k,v] of fd.entries()){if(k==='needs'){(data.needs??=[]).push(v)}else data[k]=v}
  localStorage.setItem('tb_business_profile',JSON.stringify(data));
- toast('Business profile saved in this browser demo.');
-});
+ toast('Business profile saved in this browser demo.');});
+
 $('projectForm').addEventListener('submit',e=>{
  e.preventDefault();const d=new FormData(e.target);
- projects.unshift({id:'TB-PRJ-'+String(Date.now()).slice(-6),title:d.get('title'),service:d.get('service'),
-  status:'Submitted for review',due:d.get('due')||'To be confirmed',description:d.get('description'),budget:d.get('budget')});
- save();e.target.reset();closeModal('projectModal');renderProjects();
- toast('Project request saved in this demo. No contract or payment has been created.');
-});
+ const p={id:'TB-PRJ-'+String(Date.now()).slice(-6),bizId:MY_BIZ,title:d.get('title'),service:d.get('service'),
+  status:'Submitted',due:d.get('due')||'',budget:Number(d.get('budget')||0),description:d.get('description'),
+  assigned:null,coordinator:null,demo:false,
+  timeline:[{t:new Date().toISOString().slice(0,10),e:'Project submitted by Khanya Hardware'}]};
+ DB.projects.unshift(p);logActivity(`Project ${p.id} submitted by Khanya Hardware`,'System');saveDB();
+ e.target.reset();closeModal('projectModal');refreshAll();
+ toast('Submitted. It now appears in the Admin Command Centre awaiting review.');});
+
 $('paymentForm').addEventListener('submit',e=>{
- e.preventDefault();const d=new FormData(e.target),ref=d.get('ref'),amount=Number(d.get('amount'));
- const inv=invoiceData.find(i=>i.ref===ref);
- if(!inv||!amount||amount>inv.amount){toast('Enter a valid amount up to the invoice balance.');return}
- paid.push({ref,amount,method:d.get('method'),date:new Date().toISOString()});
- inv.status=amount===inv.amount?'Paid':'Partially paid';
- if(amount<inv.amount)inv.amount-=amount;
- save();e.target.reset();closeModal('paymentModal');renderInvoices();
- toast('Demo payment recorded only. No money was transferred.');
-});
+ e.preventDefault();const d=new FormData(e.target),ref=d.get('ref'),amt=Number(d.get('amount'));
+ const i=DB.invoices.find(x=>x.ref===ref);
+ if(!i||!(amt>0)||amt>bal(i)){toast(`Enter an amount between R 0.01 and ${money(i?bal(i):0)}.`);return}
+ i.paid+=amt;
+ DB.payments.unshift({ref,amount:amt,method:d.get('method'),date:new Date().toISOString().slice(0,10)});
+ logActivity(`Payment of ${money(amt)} recorded against ${ref}`,'System');saveDB();
+ e.target.reset();closeModal('paymentModal');refreshAll();
+ toast(bal(i)<=0?`${ref} fully settled (simulation).`:`${money(amt)} recorded. Balance ${money(bal(i))}.`);});
+
 $('experienceForm').addEventListener('submit',e=>{
  e.preventDefault();const d=new FormData(e.target);
- experiences.unshift({title:d.get('title'),type:d.get('type'),skills:d.get('skills'),
-  description:d.get('description'),status:'Self-reported'});
- save();e.target.reset();closeModal('experienceModal');renderExperiences();
- toast('Experience saved in this browser demo.');
-});
+ const x={id:'EX-'+String(Date.now()).slice(-5),indId:MY_IND,title:d.get('title'),type:d.get('type'),
+  skills:d.get('skills'),description:d.get('description'),evidence:'',status:'Self-reported',demo:false};
+ DB.experiences.unshift(x);logActivity(`Experience ${x.id} submitted by Thandi Mkhize`,'System');saveDB();
+ e.target.reset();closeModal('experienceModal');refreshAll();
+ toast('Saved. It now appears in the admin verification queue.');});
 
-/* ---------- init ---------- */
+/* ========== INIT ========== */
+paintIcons();
 setRole('business');
 </script>
 </body>
