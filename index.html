@@ -392,6 +392,78 @@ body.admin-mode .bn.active::after{background:#7c3aed}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ===== STAGE 3 — INVESTOR DEMO MODE ===== */
+.sidebar.investor{background:linear-gradient(170deg,#06251f,#0b4537)}
+.sidebar.investor .nav.active::before{background:#4fd1a0}
+.sidebar.investor .nav.active svg{color:#7ee0bc}
+body.investor-mode .bn.active{color:#0b8459}
+body.investor-mode .bn.active::after{background:#0b8459}
+
+/* maturity labelling */
+.mat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;
+  font-size:11px;font-weight:600;border:1px solid;white-space:nowrap}
+.mat.live{background:#e7f6ef;color:#0b6b4c;border-color:#bfe6d5}
+.mat.partial{background:#fff6e3;color:#8a5f12;border-color:#f0ddb6}
+.mat.planned{background:#edf3fd;color:#2f568f;border-color:#cfdef7}
+.mat-chip{margin-left:10px;vertical-align:middle}
+.mat-legend{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.mat-row{display:flex;align-items:flex-start;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line-soft)}
+.mat-row:last-child{border:0}
+.mat-row .mat{flex:none;margin-top:1px}
+.mat-row h4{margin:0 0 3px;font-size:13.5px;color:var(--navy);font-weight:600}
+.mat-row p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* investor overview */
+.pitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.pitch .card h3{font-size:14px;color:var(--navy);margin-bottom:8px}
+.pitch .card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 6px}
+.flow-step{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:14px;position:relative}
+.flow-step b{display:block;font-size:13px;color:var(--navy);margin-bottom:4px}
+.flow-step span{font-size:12px;color:var(--muted);line-height:1.5}
+.flow-step i{position:absolute;top:-9px;left:14px;background:var(--green);color:#fff;font-style:normal;
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+
+/* model simulator */
+.sim{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.sim-field{margin-bottom:13px}
+.sim-field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.sim-field label b{color:var(--green-600);font-weight:700;font-variant-numeric:tabular-nums}
+.sim-field input[type=range]{width:100%;accent-color:var(--green);margin:0}
+.sim-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sim-out div{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:13px}
+.sim-out span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.sim-out b{font-size:19px;color:var(--navy);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.sim-out b.neg{color:#b4453c}
+
+/* guided walkthrough */
+.tour-mask{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}
+.tour-mask.on{display:block}
+.tour-hole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(6,22,38,.62);
+  transition:all .28s cubic-bezier(.32,.72,0,1);outline:2px solid #4fd1a0;outline-offset:3px}
+.tour-card{position:fixed;z-index:71;background:#fff;border-radius:var(--r-lg);padding:18px 20px;
+  width:min(360px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(6,26,45,.34);display:none}
+.tour-card.on{display:block}
+.tour-card .step-of{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--green);font-weight:700;margin-bottom:6px}
+.tour-card h3{font-size:16px;color:var(--navy);letter-spacing:-.3px;margin-bottom:7px}
+.tour-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.tour-foot{display:flex;align-items:center;gap:9px;margin-top:16px}
+.tour-foot .btn{padding:8px 14px;font-size:13px}
+.tour-foot .skip{margin-left:auto;border:0;background:transparent;color:var(--faint);font-size:12.5px}
+.tour-foot .skip:hover{color:var(--muted)}
+.tour-dots{display:flex;gap:4px;margin-top:14px}
+.tour-dots i{height:3px;flex:1;border-radius:99px;background:#e6edf3}
+.tour-dots i.done{background:var(--green)}
+
+@media(max-width:760px){
+  .pitch,.flow,.sim,.sim-out{grid-template-columns:1fr}
+  .tour-card{left:12px!important;right:12px!important;bottom:calc(14px + var(--navh))!important;
+    top:auto!important;width:auto}
+  .mat-row{flex-direction:column;gap:7px}
+}
 </style>
 </head>
 <body>
@@ -410,6 +482,7 @@ body.admin-mode .bn.active::after{background:#7c3aed}
       <button id="roleBusiness" class="active" onclick="setRole('business')">Business</button>
       <button id="roleTalent" onclick="setRole('talent')">Individual</button>
       <button id="roleAdmin" onclick="setRole('admin')">Admin</button>
+      <button id="roleInvestor" onclick="setRole('investor')">Investor</button>
     </div>
     <button class="btn ghost sm" onclick="openModal('helpModal')">Get support</button>
     <button class="btn ghost sm menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
@@ -435,6 +508,7 @@ body.admin-mode .bn.active::after{background:#7c3aed}
       <button id="mRoleBusiness" class="active" onclick="setRole('business')">Business view</button>
       <button id="mRoleTalent" onclick="setRole('talent')">Individual view</button>
       <button id="mRoleAdmin" onclick="setRole('admin')">Admin view</button>
+      <button id="mRoleInvestor" onclick="setRole('investor')">Investor</button>
     </div>
 
     <!-- OVERVIEW -->
@@ -701,6 +775,20 @@ body.admin-mode .bn.active::after{background:#7c3aed}
       <div id="adminBody"></div>
     </section>
 
+
+    <!-- INVESTOR DEMO MODE -->
+    <section class="view" id="view-investor">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">INVESTOR DEMO MODE</div>
+          <h1 class="h1" id="investorTitle">Investor overview</h1>
+          <p class="sub" id="investorSub">What Taskbridge is, how it works and what exists today.</p>
+        </div>
+        <span class="demo-flag">● Illustrative data</span>
+      </div>
+      <div id="investorBody"></div>
+    </section>
+
   </main>
 </div>
 </div>
@@ -769,6 +857,9 @@ body.admin-mode .bn.active::after{background:#7c3aed}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="grab"></div><h3 id="sheetTitle">More</h3><div id="sheetBody"></div>
 </div>
+
+<div class="tour-mask" id="tourMask"><div class="tour-hole" id="tourHole"></div></div>
+<div class="tour-card" id="tourCard" role="dialog" aria-modal="false" aria-live="polite"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -919,7 +1010,9 @@ function openDetail(title,sub,body){
 }
 function refreshAll(){
  renderProjects();renderInvoices();renderRecent();renderTalentContent();renderExperiences();
- if(role==='admin')renderAdmin();else setStats();
+ if(role==='admin')renderAdmin();
+ else if(role==='investor'){if(investorModule!=='model')renderInvestor()}
+ else setStats();
 }
 
 /* ========== CHARTS (hand-rolled SVG) ========== */
@@ -1277,6 +1370,7 @@ function setTkt(id){const t=DB.tickets.find(x=>x.id===id),s=$('tstat').value,r=$
 /* ========== NAVIGATION ========== */
 function renderNav(){
  const items=role==='admin'?ADMIN_NAV.map(([id,ic,l])=>['admin-'+id,ic(),l])
+  :role==='investor'?INV_NAV.map(([id,ic,l])=>['inv-'+id,ic(),l])
   :role==='business'
    ?[['overview',I.home,'Overview'],['business-profile',I.building,'Business profile'],['projects',I.folder,'Projects'],['payments',I.card,'Payments & billing'],['talent',I.users,'Find talent']]
    :[['overview',I.home,'Overview'],['passport',I.badge,'Experience Passport'],['talent',I.search,'Find opportunities'],['projects',I.folder,'My projects'],['profile',I.user,'My profile']];
@@ -1285,6 +1379,7 @@ function renderNav(){
 }
 function showView(v){
  if(v.startsWith('admin-')){goAdmin(v.slice(6));$$view('admin');syncBottomNav();return}
+ if(v.startsWith('inv-')){goInvestor(v.slice(4));$$view('investor');syncBottomNav();return}
  if(role==='talent'&&v==='payments'){toast('Payments and billing are available in the business workspace only.');return}
  if(role==='business'&&(v==='profile'||v==='passport')){toast('This section is available in the individual workspace.');return}
  $$view(v);
@@ -1297,7 +1392,7 @@ function showView(v){
 }
 function $$view(v){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
- $('view-'+v).classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});
+ $('view-'+v).classList.add('active');closeMenu();paintMaturity();window.scrollTo({top:0,behavior:'smooth'});
 }
 function toggleMenu(){$('sidebar').classList.toggle('open');$('scrim').classList.toggle('open')}
 function closeMenu(){$('sidebar').classList.remove('open');$('scrim').classList.remove('open')}
@@ -1308,7 +1403,7 @@ function myInvoices(){return DB.invoices.filter(i=>i.bizId===MY_BIZ)}
 function myExp(){return DB.experiences.filter(e=>e.indId===MY_IND)}
 
 function setStats(){
- if(role==='admin')return;
+ if(role==='admin'||role==='investor')return;
  const biz_=role==='business';
  $('statProjects').textContent=biz_?myProjects().filter(p=>['In progress','Matching'].includes(p.status)).length:myProjects().length;
  $('statDueLabel').textContent=biz_?'Outstanding payments':'Experience entries';
@@ -1320,18 +1415,23 @@ function setStats(){
 }
 
 function setRole(r){
- role=r;adminModule='overview';
- ['Business','Talent','Admin'].forEach(k=>{const b=$('role'+k);if(b)b.classList.remove('active')});
- $({business:'roleBusiness',talent:'roleTalent',admin:'roleAdmin'}[r])?.classList.add('active');
+ role=r;adminModule='overview';investorModule='overview';
+ ['Business','Talent','Admin','Investor'].forEach(k=>{const b=$('role'+k);if(b)b.classList.remove('active')});
+ $({business:'roleBusiness',talent:'roleTalent',admin:'roleAdmin',investor:'roleInvestor'}[r])?.classList.add('active');
  $('mRoleBusiness')?.classList.toggle('active',r==='business');
  $('mRoleTalent')?.classList.toggle('active',r==='talent');
  $('mRoleAdmin')?.classList.toggle('active',r==='admin');
+ $('mRoleInvestor')?.classList.toggle('active',r==='investor');
+ $('mRoleAdmin')?.classList.toggle('active',r==='admin');
  $('sidebar').classList.toggle('admin',r==='admin');
- $('sideLabel').textContent={business:'BUSINESS WORKSPACE',talent:'INDIVIDUAL WORKSPACE',admin:'ADMIN COMMAND CENTRE'}[r];
+ $('sidebar').classList.toggle('investor',r==='investor');
+ $('sideLabel').textContent={business:'BUSINESS WORKSPACE',talent:'INDIVIDUAL WORKSPACE',admin:'ADMIN COMMAND CENTRE',investor:'INVESTOR DEMO MODE'}[r];
  renderNav();
  buildSteps();
  if(r==='admin'){
   renderAdmin();$$view('admin');
+ }else if(r==='investor'){
+  renderInvestor();$$view('investor');
  }else{
   const b=r==='business';
   $('welcomeTitle').textContent=b?'Welcome back, Khanya Hardware':'Welcome back, Thandi';
@@ -1354,7 +1454,7 @@ function setRole(r){
 
 /* ========== WORKSPACE RENDERING ========== */
 function renderRecent(){
- const el=$('recentProjects');if(!el||role==='admin')return;
+ const el=$('recentProjects');if(!el||role==='admin'||role==='investor')return;
  if(role==='business'){
   el.innerHTML=myProjects().slice(0,4).map(p=>
    `<div class="row"><div><h3>${esc(p.title)}</h3><p>${esc(p.service)} · Due ${dt(p.due)}</p>
@@ -1366,7 +1466,7 @@ function renderRecent(){
  }
 }
 function renderProjects(){
- if(role==='admin')return;
+ if(role==='admin'||role==='investor')return;
  const list=myProjects();
  $('projectCount').textContent=list.length+' records';
  $('projectRows').innerHTML=list.map(p=>
@@ -1379,7 +1479,7 @@ function renderProjects(){
  renderRecent();setStats();
 }
 function renderInvoices(){
- if(role==='admin')return;
+ if(role==='admin'||role==='investor')return;
  const list=myInvoices(),real=list.filter(i=>i.kind==='invoice');
  $('outstanding').textContent=money(real.reduce((s,i)=>s+bal(i),0));
  $('paidTotal').textContent=money(real.reduce((s,i)=>s+i.paid,0));
@@ -1405,7 +1505,7 @@ function renderExperiences(){
  setStats();
 }
 function renderTalentContent(){
- const el=$('talentContent');if(!el||role==='admin')return;
+ const el=$('talentContent');if(!el||role==='admin'||role==='investor')return;
  if(role==='business'){
   el.innerHTML=`<div class="panel-head"><h2>Illustrative talent profiles</h2><span class="status">Human-reviewed matching</span></div>
    ${DB.individuals.slice(0,3).map(p=>{const v=DB.experiences.filter(e=>e.indId===p.id&&e.status==='Verified').length;
@@ -1488,6 +1588,7 @@ function renderBottomNav(){
 }
 function syncBottomNav(){
  const cur=role==='admin'?'admin-'+adminModule
+  :role==='investor'?'inv-'+investorModule
   :(document.querySelector('.view.active')?.id||'view-overview').slice(5);
  document.querySelectorAll('.bn[data-bn]').forEach(b=>b.classList.toggle('active',b.dataset.bn===cur));
 }
@@ -1631,6 +1732,281 @@ $('experienceForm').addEventListener('submit',e=>{
  DB.experiences.unshift(x);logActivity(`Experience ${x.id} submitted by Thandi Mkhize`,'System');saveDB();
  e.target.reset();closeModal('experienceModal');refreshAll();
  toast('Saved. It now appears in the admin verification queue.');});
+
+/* ========== STAGE 3 — INVESTOR DEMO MODE ========== */
+Object.assign(I,{
+ play:`<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>`,
+ flag:`<svg viewBox="0 0 24 24" ${S}><path d="M5 21V4"/><path d="M5 5h12l-2 3.5L17 12H5"/></svg>`,
+ bulb:`<svg viewBox="0 0 24 24" ${S}><path d="M9.5 18h5"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>`
+});
+
+let investorModule='overview',showLabels=false;
+
+const INV_NAV=[
+ ['overview',()=>I.flag,'Investor overview'],['walkthrough',()=>I.play,'Guided demo'],
+ ['model',()=>I.chart,'Business model'],['status',()=>I.bulb,'Build status']
+];
+const INV_META={
+ overview:['Investor overview','What Taskbridge is, how it works and what exists today.'],
+ walkthrough:['Guided demo','A five-minute tour of the connected workflow.'],
+ model:['Business model','An illustrative model. Move the assumptions and watch the result change.'],
+ status:['Build status','What is working now, what is partly built and what is still planned.']
+};
+
+/* ---------- maturity labelling ---------- */
+const LEVEL={live:['live','\u{1F7E2}','Working now'],partial:['partial','\u{1F7E1}','Partly built'],planned:['planned','\u{1F535}','Planned']};
+function mat(level){const [cls,dot,label]=LEVEL[level];return `<span class="mat ${cls}">${dot} ${label}</span>`}
+const MATURITY=[
+ ['Workspaces and navigation','live','Three role-based workspaces plus this investor mode, with mobile navigation.'],
+ ['Project submission','live','A business submits a brief; it reaches the admin queue immediately.'],
+ ['Administrative review','live','Status changes flow through to the business workspace and the activity log.'],
+ ['Support tickets','live','Queue, threaded replies and status handling.'],
+ ['Business profile','partial','Captured and stored in the browser. Document upload and verification are not built.'],
+ ['Talent matching','partial','Rules-based scoring on skills, province and verified experience, with a human approving every shortlist. No machine learning.'],
+ ['Experience Passport','partial','Entries and administrative verification decisions work. Evidence files cannot be attached yet.'],
+ ['Invoicing','partial','Quotations, invoices, balances and payment history are modelled. No PDF or email delivery.'],
+ ['Activity and audit log','partial','Recorded in the browser. Production needs server-side, tamper-resistant logging.'],
+ ['User accounts and sign-in','planned','No authentication exists. Every visitor currently sees the same demonstration data.'],
+ ['Payments','planned','All payments are simulations. A licensed provider and a secure backend must be integrated.'],
+ ['Server and database','planned','Everything lives in this browser. Nothing is stored centrally.'],
+ ['Notifications','planned','Email and SMS updates on project and verification milestones.'],
+ ['Reporting and export','planned','PDF invoices, statements and management reports.']
+];
+const VIEW_MATURITY={projects:'live',payments:'partial','business-profile':'partial',
+ passport:'partial',talent:'partial',profile:'planned',overview:'live'};
+function paintMaturity(){
+ document.querySelectorAll('.mat-chip').forEach(c=>c.remove());
+ if(!showLabels)return;
+ Object.entries(VIEW_MATURITY).forEach(([v,lvl])=>{
+  const h=document.querySelector('#view-'+v+' .pagehead h1');
+  if(h)h.insertAdjacentHTML('beforeend',`<span class="mat-chip">${mat(lvl)}</span>`);
+ });
+}
+function toggleLabels(){showLabels=$('labelToggle').checked;paintMaturity();
+ toast(showLabels?'Build status labels are now shown across the workspaces.':'Build status labels hidden.');}
+
+/* ---------- investor modules ---------- */
+function goInvestor(m){investorModule=m;renderInvestor();
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view==='inv-'+m));
+ closeMenu();syncBottomNav();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderInvestor(){
+ const [t,s]=INV_META[investorModule];
+ $('investorTitle').textContent=t;$('investorSub').textContent=s;
+ $('investorBody').innerHTML=({overview:mInvOverview,walkthrough:mInvWalkthrough,
+  model:mInvModel,status:mInvStatus})[investorModule]();
+ if(investorModule==='model')recalcModel();
+}
+
+function mInvOverview(){
+ const counts=[DB.businesses.length,DB.individuals.length,DB.projects.length,DB.experiences.length];
+ return `<div class="pitch">
+  <div class="card"><h3>The problem</h3><p>Small businesses need work done but cannot justify a full-time hire, and they rarely have time to scope the job. Capable people — many with informal, unpaid or self-taught experience — have no credible way to prove what they can do, so a CV screen filters them out before anyone looks.</p></div>
+  <div class="card"><h3>What Taskbridge does</h3><p>It sits between the two. A business describes an outcome rather than a role. Taskbridge scopes the work, matches people on demonstrated skill, and coordinates delivery. Experience is recorded and verified as an Experience Passport, so informal work starts to count as evidence.</p></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="panel-head"><h2>How a project moves</h2><span class="muted">Every stage below is working in this prototype</span></div>
+  <div class="flow" style="margin-top:16px">
+   <div class="flow-step"><i>1</i><b>Submitted</b><span>A business describes the outcome it needs and an indicative budget.</span></div>
+   <div class="flow-step"><i>2</i><b>Reviewed</b><span>A coordinator scopes the brief and approves it for matching.</span></div>
+   <div class="flow-step"><i>3</i><b>Matched</b><span>Candidates are scored on skills, province and verified experience. A person approves the shortlist.</span></div>
+   <div class="flow-step"><i>4</i><b>Delivered</b><span>Delivery is coordinated, invoiced and recorded against the project.</span></div>
+  </div>
+  <div class="notice">Matching is rules-based and every shortlist is approved by a person. Nothing is decided by an algorithm alone.</div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="panel-head"><h2>What is in this demonstration</h2><span class="demo-flag">\u25cf Illustrative data</span></div>
+  <div class="cards" style="margin-top:16px">
+   ${[['Businesses',counts[0]],['Individuals',counts[1]],['Projects',counts[2]],['Experience entries',counts[3]]]
+     .map(([l,n])=>`<div class="card"><div class="stat-num">${n}</div><div class="stat-label">${l}</div></div>`).join('')}
+  </div>
+  <div class="notice warn">These are fictional records created to demonstrate the workflow. They are not users, traction, revenue or customers. Taskbridge has no live users at this stage.</div>
+ </div>
+ <div class="card">
+  <div class="panel-head"><h2>Where the money comes from</h2><span class="muted">Modelled under Business model</span></div>
+  <p class="muted" style="margin:14px 0 0;line-height:1.7">A percentage of each project's value, taken as a platform fee. The business pays one invoice; Taskbridge pays the person who did the work and keeps the fee. Revenue scales with the number of projects rather than the number of seats, which means a business that uses Taskbridge twice a year costs nothing to keep. The <b>Business model</b> page lets you move every assumption behind that.</p>
+ </div>`;
+}
+
+function mInvWalkthrough(){
+ return `<div class="card">
+  <div class="panel-head"><h2>Guided demonstration</h2><span class="muted">About five minutes</span></div>
+  <p class="muted" style="margin:16px 0;line-height:1.7">The tour drives the prototype itself. It switches between the business, administrative and individual workspaces, pausing to explain what each part does and why it matters. You can leave at any point and the workspace stays where the tour left it.</p>
+  <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="flow-step"><i>1</i><b>The business side</b><span>Submitting a brief and tracking delivery and billing.</span></div>
+   <div class="flow-step"><i>2</i><b>The operations side</b><span>Review, matching, verification and the audit trail.</span></div>
+   <div class="flow-step"><i>3</i><b>The individual side</b><span>The Experience Passport and how informal work becomes evidence.</span></div>
+  </div>
+  <div class="act-row"><button class="btn" onclick="startTour()">${I.play} Start the guided demo</button>
+   <button class="btn ghost" onclick="goInvestor('model')">Skip to the business model</button></div>
+ </div>
+ <div class="notice">The tour changes what is on screen as it goes. Everything it does is reversible, and the demo data can be reset at any time from the administrative activity log.</div>`;
+}
+
+function mInvStatus(){
+ const n=l=>MATURITY.filter(m=>m[1]===l).length;
+ return `<div class="cards">
+  <div class="card"><div class="stat-num">${n('live')}</div><div class="stat-label">\u{1F7E2} Working now</div></div>
+  <div class="card"><div class="stat-num">${n('partial')}</div><div class="stat-label">\u{1F7E1} Partly built</div></div>
+  <div class="card"><div class="stat-num">${n('planned')}</div><div class="stat-label">\u{1F535} Planned</div></div>
+  <div class="card"><div class="stat-num">${MATURITY.length}</div><div class="stat-label">Capabilities tracked</div></div>
+ </div>
+ <div class="card">
+  <div class="panel-head"><h2>Capability status</h2>
+   <label class="chip-opt"><input type="checkbox" id="labelToggle" onchange="toggleLabels()"${showLabels?' checked':''}> Show labels across the app</label></div>
+  <div class="mat-legend" style="margin-top:16px">${Object.keys(LEVEL).map(mat).join('')}</div>
+  ${['live','partial','planned'].flatMap(l=>MATURITY.filter(m=>m[1]===l)).map(([name,lvl,note])=>
+   `<div class="mat-row">${mat(lvl)}<div><h4>${esc(name)}</h4><p>${esc(note)}</p></div></div>`).join('')}
+ </div>
+ <div class="notice warn">Stated plainly so that nothing in this demonstration is mistaken for a finished product. A prototype that looks complete is the easiest thing to misread.</div>`;
+}
+
+/* ---------- business model simulator ---------- */
+const SIM=[
+ ['biz','Businesses on the platform',40,5,400,1,n=>n],
+ ['freq','Projects per business per year',4,1,24,1,n=>n],
+ ['value','Average project value',6500,1000,50000,500,n=>money(n)],
+ ['take','Platform fee',18,5,40,1,n=>n+'%'],
+ ['cost','Coordination cost per project',900,0,6000,100,n=>money(n)],
+ ['fixed','Fixed costs per month',45000,0,400000,5000,n=>money(n)],
+ ['growth','Year-on-year growth',35,0,200,5,n=>n+'%']
+];
+function simVal(k){const f=SIM.find(s=>s[0]===k);const el=$('sim-'+k);return el?Number(el.value):f[2]}
+function mInvModel(){
+ return `<div class="sim">
+  <div class="card">
+   <div class="panel-head"><h2>Assumptions</h2><button class="btn ghost sm" onclick="goInvestor('model')">Reset</button></div>
+   <div style="margin-top:16px">
+   ${SIM.map(([k,label,def,min,max,step])=>`<div class="sim-field">
+     <label for="sim-${k}">${label} <b id="out-${k}"></b></label>
+     <input type="range" id="sim-${k}" min="${min}" max="${max}" step="${step}" value="${def}" oninput="recalcModel()"></div>`).join('')}
+   </div>
+   <div class="notice">Every figure here is an assumption you have set, not a measurement. Taskbridge has no revenue.</div>
+  </div>
+  <div>
+   <div class="sim-out" id="simOut"></div>
+   <div class="chart-box"><h3>Three-year projection</h3>
+    <p class="cap" id="simCap">Platform revenue against total costs, at the growth rate set on the left.</p>
+    <div id="simChart"></div>
+    <div class="legend"><span><i style="background:#0E9B68"></i>Platform revenue</span><span><i style="background:#0A2E52"></i>Total costs</span></div>
+   </div>
+   <div class="notice warn" style="margin-top:16px">An illustrative model for discussion. It is not a forecast, a projection of actual performance or a representation that these figures will be achieved.</div>
+  </div>
+ </div>`;
+}
+function recalcModel(){
+ SIM.forEach(([k,,,,,,fmt])=>{const o=$('out-'+k);if(o)o.textContent=fmt(simVal(k))});
+ const biz=simVal('biz'),freq=simVal('freq'),value=simVal('value'),take=simVal('take')/100,
+       cost=simVal('cost'),fixed=simVal('fixed')*12,growth=1+simVal('growth')/100;
+ const year=n=>{
+  const b=biz*Math.pow(growth,n),projects=b*freq,gmv=projects*value,
+        revenue=gmv*take,variable=projects*cost,costs=variable+fixed;
+  return {b,projects,gmv,revenue,costs,profit:revenue-costs};
+ };
+ const y1=year(0),out=$('simOut');if(!out)return;
+ const perProject=value*take-cost;
+ const breakeven=perProject>0?Math.ceil(fixed/(perProject*freq)):null;
+ const cell=(l,v,neg)=>`<div><span>${l}</span><b${neg?' class="neg"':''}>${v}</b></div>`;
+ out.innerHTML=
+  cell('Project value handled (year 1)',money(y1.gmv))+
+  cell('Platform revenue (year 1)',money(y1.revenue))+
+  cell('Contribution per project',money(perProject),perProject<0)+
+  cell('Operating result (year 1)',money(y1.profit),y1.profit<0)+
+  cell('Projects per year',Math.round(y1.projects).toLocaleString('en-ZA'))+
+  cell('Businesses needed to break even',breakeven===null?'Not reachable':breakeven.toLocaleString('en-ZA'));
+ const data=[0,1,2].map(n=>{const y=year(n);
+  return {m:'Year '+(n+1),rev:Math.round(y.revenue/1000),cost:Math.round(y.costs/1000)}});
+ $('simChart').innerHTML=lineChart(data,['rev','cost'],['#0E9B68','#0A2E52']);
+ $('simCap').textContent='Platform revenue against total costs, in thousands of rand. '+
+  (perProject<=0?'At these assumptions each project loses money, so growth makes the result worse.'
+   :breakeven!==null?`Break-even at roughly ${breakeven} businesses at this usage rate.`:'');
+}
+
+/* ---------- guided walkthrough ---------- */
+const TOUR=[
+ {title:'Taskbridge in five minutes',
+  body:'This prototype has three workspaces and a shared store behind them, so an action in one shows up in the others. The tour will move between them. Nothing here is real data.'},
+ {role:'business',view:'overview',sel:'.hero',title:'The business workspace',
+  body:'A business describes an outcome, not a job title. Taskbridge scopes the work, finds the person and coordinates delivery.'},
+ {role:'business',view:'projects',sel:'#projectRows',title:'Projects it has submitted',
+  body:'Each brief carries a status that only Taskbridge can change. The business watches progress rather than chasing it.'},
+ {role:'business',view:'payments',sel:'#invoiceRows',title:'Quotations, invoices and balances',
+  body:'A quotation does not count as money owed until it is accepted. Partial payments reduce the balance while the original invoice amount stays intact.'},
+ {role:'admin',module:'overview',sel:'#adminBody .cards',title:'The operations side',
+  body:'The same records seen from the inside: registrations, the project pipeline, outstanding balances and the support queue.'},
+ {role:'admin',module:'projects',sel:'#listP',title:'The review queue',
+  body:'Every submitted project is reviewed by a person before it goes anywhere. Approving one moves it to matching.'},
+ {role:'admin',module:'matching',sel:'#adminBody .match',title:'How matching works',
+  body:'Candidates are scored on skills, province and verified experience, and the reason for each score is shown. A coordinator approves the shortlist. No algorithm decides alone.'},
+ {role:'admin',module:'verification',sel:'#adminBody .rec',title:'Verifying experience',
+  body:'Informal work, volunteering and self-employment are reviewed as evidence. Nothing is ever marked verified automatically.'},
+ {role:'talent',view:'passport',sel:'#experienceRows',title:'The Experience Passport',
+  body:'This is what the individual sees. Work that no CV would capture becomes a record someone has checked — the part of this that matters most.'},
+ {role:'investor',module:'model',sel:'#simOut',title:'The business model',
+  body:'A fee on each project, not a seat licence. Move the assumptions on the left and the result moves with them.'},
+ {role:'investor',module:'status',sel:'.mat-legend',title:'What is actually built',
+  body:'Working, partly built and planned, stated plainly. Accounts, payments and a server are the honest gaps between this prototype and a product.'}
+];
+let tourStep=-1;
+function startTour(){tourStep=-1;nextTour()}
+function endTour(){tourStep=-1;$('tourMask').classList.remove('on');$('tourCard').classList.remove('on');
+ window.removeEventListener('resize',placeTour);window.removeEventListener('scroll',placeTour,true);}
+function nextTour(){
+ tourStep++;
+ if(tourStep>=TOUR.length){endTour();toast('That is the end of the tour. Everything in it is reversible.');return}
+ showTourStep();
+}
+function prevTour(){if(tourStep>0){tourStep--;showTourStep()}}
+function showTourStep(){
+ const s=TOUR[tourStep];
+ if(s.role&&s.role!==role)setRole(s.role);
+ if(s.module&&s.role==='admin')goAdmin(s.module);
+ else if(s.module&&s.role==='investor')goInvestor(s.module);
+ else if(s.view)showView(s.view);
+ $('tourCard').innerHTML=`<div class="step-of">Step ${tourStep+1} of ${TOUR.length}</div>
+  <h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>
+  <div class="tour-dots">${TOUR.map((_,i)=>`<i class="${i<=tourStep?'done':''}"></i>`).join('')}</div>
+  <div class="tour-foot">
+   ${tourStep>0?'<button class="btn ghost" onclick="prevTour()">Back</button>':''}
+   <button class="btn" onclick="nextTour()">${tourStep===TOUR.length-1?'Finish':'Next'}</button>
+   <button class="skip" onclick="endTour()">Leave the tour</button></div>`;
+ $('tourCard').classList.add('on');
+ window.addEventListener('resize',placeTour);window.addEventListener('scroll',placeTour,true);
+ setTimeout(placeTour,260);
+}
+function placeTour(){
+ if(tourStep<0||tourStep>=TOUR.length)return;
+ const s=TOUR[tourStep],mask=$('tourMask'),card=$('tourCard');
+ const el=s.sel?document.querySelector(s.sel):null;
+ if(!el){mask.classList.remove('on');
+  card.style.top='50%';card.style.left='50%';card.style.transform='translate(-50%,-50%)';return}
+ card.style.transform='';
+ const r=el.getBoundingClientRect();
+ if(r.top<60||r.bottom>window.innerHeight-60){
+  el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(placeTour,420);return}
+ mask.classList.add('on');
+ const hole=$('tourHole'),pad=8;
+ hole.style.left=(r.left-pad)+'px';hole.style.top=(r.top-pad)+'px';
+ hole.style.width=(r.width+pad*2)+'px';hole.style.height=(r.height+pad*2)+'px';
+ const cw=card.offsetWidth||340,ch=card.offsetHeight||200,gap=16;
+ let top=r.bottom+gap;
+ if(top+ch>window.innerHeight-12)top=Math.max(12,r.top-ch-gap);
+ let left=r.left;
+ if(left+cw>window.innerWidth-12)left=Math.max(12,window.innerWidth-cw-12);
+ card.style.top=top+'px';card.style.left=left+'px';
+}
+document.addEventListener('keydown',e=>{
+ if(tourStep<0)return;
+ if(e.key==='Escape')endTour();
+ if(e.key==='ArrowRight')nextTour();
+ if(e.key==='ArrowLeft')prevTour();
+});
+
+/* investor mode on the mobile bottom navigation */
+BOTTOM.investor={
+ main:[['inv-overview',()=>I.flag,'Overview'],['inv-walkthrough',()=>I.play,'Demo'],
+  ['inv-model',()=>I.chart,'Model'],['inv-status',()=>I.bulb,'Status']],
+ more:[['__support',()=>I.life,'Get support'],['__reset',()=>I.clock,'Reset demo data']]};
 
 /* ========== INIT ========== */
 paintIcons();
